@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f80c8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tra cứu LT">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<title>Tra cứu thiết bị nhà ga Long Thành</title>
+<meta name="claude:search" content="Trang tra cứu thiết bị kỹ thuật nhà ga hành khách, chia theo hệ thống băng tải hành lý BHS, thang máy và thang cuốn, đầu dẫn đỗ VDGS và điều hòa. Người dùng gõ mã băng tải, tủ điện hoặc thang để xem thông số, tình trạng, tài liệu vận hành bảo trì và vị trí đánh dấu trên bản vẽ mặt bằng có phóng to thu nhỏ, kèm nút tải ảnh thực tế cho từng thiết bị và ảnh nền từng hệ thống. Giao diện nền đá nhạt, chữ đen, điểm nhấn đỏ gạch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#0f1e33;--mut:#506179;--pan:#fff;--line:#d6e0ec;--acc:#1a73e8;--acc2:#1558b0;--soft:#eef5fc;--hi:#e53935}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Montserrat",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:80px}
+a{color:var(--acc2)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{background:#0a2f5c;color:#f2f7ff;position:sticky;top:0;z-index:30;box-shadow:0 2px 12px #0005}
+header.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:inherit;margin-right:auto}
+.brand svg{flex:none}.brand small{display:block;font-weight:400;color:#a9bfdc;font-size:13px;line-height:1.2}
+.btn{min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--pan);cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;color:inherit}
+header .btn{background:transparent;border-color:#3a6296;color:#f2f7ff;flex:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.btn.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:700}
+.hero{background:#0a2f5c;color:#f2f7ff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding-block:28px 36px}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 12px}
+.hero p{color:#c9d8ec;margin:0 0 20px;max-width:44ch}
+.hero svg.art{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg.art{order:-1;max-height:200px}}
+.sbox{position:relative}
+.sbox form{display:flex;gap:8px}
+.sbox input{flex:1;min-height:48px;font-size:16px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--pan);color:var(--ink)}
+.hero .sbox input{border-color:#3a6296;background:#12305a;color:#f2f7ff}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--pan);color:var(--ink);border:1px solid var(--line);border-radius:6px;z-index:20;max-height:400px;overflow:auto;box-shadow:0 12px 30px #0004}
+.sugg button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 14px;min-height:44px;cursor:pointer}
+.sugg button:hover,.sugg button.hi{background:var(--soft)}
+.sugg b{white-space:nowrap}.sugg span{color:var(--mut);font-size:14px;text-align:right}
+main{padding-block:32px 48px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.tile{display:block;text-decoration:none;color:inherit;background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:20px;min-height:160px}
+.tile:hover{border-color:var(--acc)}
+.tile h3{margin:0 0 4px;font-size:21px}.tile p{margin:0;color:var(--mut);font-size:15px}
+.tile .n{font-size:36px;font-weight:700;line-height:1;margin-top:16px}.tile .n small{font-size:14px;font-weight:400;color:var(--mut)}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px}
+h4{margin:0 0 10px;font-size:17px}
+.lead{color:var(--mut);margin:0 0 18px}
+.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--mut)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabs button{min-height:44px;padding:6px 16px;border-radius:6px;border:1px solid var(--line);background:var(--pan);cursor:pointer;text-align:left}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs small{display:block;font-size:13px;opacity:.75}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
+select{min-height:44px;font-size:16px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--pan);max-width:100%}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);border-bottom:2px solid var(--ink);padding:8px}
+td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+tbody tr[data-i]{cursor:pointer}tbody tr[data-i]:hover{background:var(--soft)}
+td b{white-space:nowrap}
+dl.kv{display:grid;grid-template-columns:minmax(6em,9.5em) minmax(0,1fr);gap:6px 14px;margin:0}
+dl.kv dt{color:var(--mut)}dl.kv dd{margin:0;font-weight:500;white-space:pre-line;overflow-wrap:anywhere}
+.dhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px}
+.dhead h3{font-size:32px;margin:0;line-height:1.1}
+.kdn{border:1px solid #f1b3b3;background:#fff6f6;border-radius:12px;padding:12px 16px;margin:0 0 14px}.kdn h4{margin:0 0 8px;color:#b42318;display:flex;align-items:center;gap:8px}.kdn h4 i{width:10px;height:10px;border-radius:50%;background:#d92d20;animation:kdb 1.2s infinite;flex:none}.kdn ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}.kdn li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;cursor:pointer;padding:4px 6px;border-radius:8px}.kdn li:hover{background:#ffe9e9}.kdn .ok{color:#344054}@keyframes kdb{50%{opacity:.25}}.kd-r{background:#fecdca!important;color:#912018!important;font-weight:600!important}.kd-a{background:#fedf89!important;color:#7a2e0e!important;font-weight:600!important}tr.kdrow-r td{background:#fff1f0}tr.kdrow-a td{background:#fffaeb}.kdbox{border:2px solid #d92d20;background:#fff6f6;border-radius:12px;padding:10px 14px;margin:12px 0 0;color:#912018;font-weight:500}.kdbox.a{border-color:#f79009;background:#fffaeb;color:#7a2e0e}
+.stp{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:3px;font-size:14px}.stp li{display:flex;gap:8px;align-items:center}.stp i{width:10px;height:10px;border-radius:50%;flex:none;background:#d0d5dd}.stp .d i{background:#12b76a}.stp .o i{background:#f79009}.stp .o{font-weight:600}
+.st{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;color:#1a1a1a;white-space:nowrap;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;flex-direction:column;justify-content:center;min-height:40px;padding:4px 12px;border-radius:6px;border:1px solid var(--line);background:var(--soft);font-size:14px;cursor:pointer;color:inherit;text-decoration:none;text-align:left}
+.chip small{color:var(--mut);font-size:12px}
+.chip.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.empty{color:var(--mut);padding:24px 0;text-align:center}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc)}
+/* viewer */
+.vbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.vbar .btn{min-height:40px;padding:0 12px;font-size:14px}
+.vw{position:relative;height:min(72vh,640px);background:#f7f6f3;border:1px solid var(--line);border-radius:6px;overflow:hidden;touch-action:none;cursor:grab}
+.vw.drag{cursor:grabbing}
+.iw{position:absolute;left:0;top:0;transform-origin:0 0}
+.iw img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.mk{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:4px solid var(--hi);background:#ffb40030;pointer-events:none}
+.mk.ap{border-style:dashed;border-color:#1f6fb2;background:#1f6fb233}
+.mk.sm{width:26px;height:26px;margin:-13px 0 0 -13px;border-width:3px}
+.dim{position:absolute;inset:0;pointer-events:none;transition:background .2s}
+.vw.nodim .dim{display:none}
+.mk::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:4px solid var(--hi);animation:ping 1.4s ease-out infinite}
+.mk.ap::after{border-color:#1f6fb2}
+.mk{box-shadow:0 0 18px 6px #ff5a36aa,inset 0 0 12px #ff5a3699}
+.pt{position:absolute;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;padding:0;border-radius:50%;background:#2f80c8;border:2px solid #fff;box-shadow:0 0 0 1px #1d5f99,0 1px 4px #0006;cursor:pointer;z-index:2}.pt span{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:3px;font:600 11px/1.2 system-ui,sans-serif;color:#fff;background:#266fb0;padding:1px 5px;border-radius:4px;white-space:nowrap;pointer-events:none;display:none}.vw.zl .pt span,.pt:hover span,.pt.on span{display:block}.pt:hover,.pt:focus-visible{background:#ff5a36}.pt.on{background:#ff5a36}.pt.on span{background:#d92d20}
+@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mk::after{animation:none}}
+.vload{position:absolute;inset:0;display:grid;place-items:center;color:#555;font-size:14px}
+/* ase */
+.asef{display:block;width:100%;height:min(94vh,1100px);border:1px solid var(--line);border-radius:8px;background:#fff}
+.panel .pb3f{height:min(78vh,780px)}
+.apron{width:100%;height:auto;display:block;background:var(--soft);border-radius:6px}
+.apron circle{cursor:pointer}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin:8px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.omr{border-bottom:1px solid var(--line);padding:10px 0}
+.omr a{font-weight:700}.omr p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+mark{background:#1a73e840;color:inherit}
+details.g{border-bottom:1px solid var(--line)}details.g summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--pan);color:var(--ink);max-width:min(680px,94vw);padding:22px}
+dialog::backdrop{background:#0008}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:14px 0}
+.mods div{border:1px solid var(--line);border-radius:6px;padding:12px;background:var(--soft)}.mods b{display:block}.mods small{color:var(--mut)}
+.phg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.phg figure{margin:0;position:relative;border-radius:6px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}
+.phg img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in}
+.phg .del{position:absolute;top:6px;right:6px;min-height:32px;padding:0 10px;font-size:13px;border-radius:6px;border:0;background:#0a2f5ccc;color:#fff;cursor:pointer}
+.upl{position:relative;overflow:hidden}.upl input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.hero{position:relative;overflow:hidden}
+.hero>.wrap{position:relative;z-index:1}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(1px)}
+.bgfade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.38) 45%,rgba(0,0,0,.08) 100%)}
+.hero.hasbg .wrap{grid-template-columns:minmax(0,1fr);min-height:clamp(360px,48vh,520px)}
+.hero.hasbg #heroArt{display:none}
+.hero.hasbg .wrap>div:first-child{max-width:640px}
+.shead{position:relative;margin:0 -20px 18px;padding:26px 20px 22px;border-radius:0;overflow:hidden}
+.shead.hasbg{color:#f2f7ff;background:#0a2f5c;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end}
+.shead.hasbg .lead{color:#d5e2f3}
+.shead>*:not(.bgslot){position:relative;z-index:1}
+.shead .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.banner{position:relative;margin:6px 0 14px;border-radius:8px;overflow:hidden;background:var(--soft)}
+.banner img{display:block;width:100%;max-height:340px;object-fit:cover}
+.banner .acts{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.hero .acts{display:flex;gap:6px;margin-top:10px}
+.hero img.art{width:100%;max-height:340px;object-fit:cover;border-radius:8px;display:block}
+.hero .btn.sm,.banner .btn.sm,.shead .btn.sm{min-height:36px;font-size:14px;background:#0a2f5ccc;color:#fff;border-color:#fff4}
+#lb{padding:0;max-width:96vw;background:#000}#lb img{display:block;max-width:96vw;max-height:88vh}
+#lb .btn{position:absolute;top:8px;right:8px}
+.busy{font-size:14px;color:var(--mut);margin-left:6px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:14px}
+#loading{padding:40px 0;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}dl.kv{grid-template-columns:8em minmax(0,1fr)}.dhead h3{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* white page, soft blue blocks with white text */
+:root{--blue:#2f80c8;--blue2:#266fb0;--acc:#2f80c8;--acc2:#21649f;--line:#dbe5f0}
+header.top{background:var(--blue2);box-shadow:0 2px 10px #1d4f7a33}
+header .btn{border-color:#ffffff66}
+.brand small{color:#dcebf9}
+.hero{background:var(--blue2)}
+.hero .sbox input{border-color:#ffffff88;background:#fff;color:#0f1e33}
+.btn.pri{background:var(--blue);border-color:var(--blue)}
+.tile{background:var(--blue);border:0;color:#fff;border-radius:10px;padding:24px;box-shadow:0 4px 14px #2f80c822;transition:background .15s,transform .15s}
+.tile:hover{background:var(--blue2);transform:translateY(-2px)}
+.tile h3{color:#fff;font-size:23px}
+.tile p,.tile .n small{color:#e3f0fb}
+.tile .n{color:#fff}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.panel{border-color:var(--line);box-shadow:0 1px 4px #1d4f7a0d}
+th{color:#fff;background:var(--blue);border-bottom:0;font-weight:600}
+th:first-child{border-radius:6px 0 0 0}th:last-child{border-radius:0 6px 0 0}
+.back{gap:8px;min-height:40px;padding:0 16px 0 12px;margin:2px 0 12px;border:1px solid #cfe0f1;border-radius:999px;background:#f3f8fd;color:var(--blue2);font-weight:600;font-size:15px;transition:background .15s,color .15s,border-color .15s}
+.back:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+body{font-family:"Montserrat",system-ui,sans-serif;font-size:15.5px;letter-spacing:.005em}
+h1,h2,.hero h1{font-weight:400;letter-spacing:-.01em}
+.tile h3{font-weight:500}.tile .n{font-weight:500}
+.dhead h3,.shead h2{font-weight:500}
+th,.btn.pri,.back{font-weight:600}
+.hero.hasbg .wrap>div:first-child{max-width:1180px;margin:0 auto;text-align:center}
+.hero.hasbg .wrap{align-items:center;justify-items:center}
+.hero .kick{font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(20px,2.9vw,38px);line-height:1.15;color:#fff;text-shadow:0 2px 12px #0006}
+.hero .kline{width:min(240px,50%);height:3px;border-radius:2px;background:#4fd1c5;margin:14px auto 18px}
+.hero .ksub{font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(14px,1.6vw,19px);color:#f6c56b;margin-bottom:14px}
+.hero h1{font-size:clamp(26px,3.2vw,38px);font-weight:600;margin:0 0 8px;color:#fff}
+.hero p{margin:0 auto 20px;max-width:56ch;color:#e3edf8}
+.hero .sbox{max-width:640px;margin:0 auto;text-align:left}
+.hero .acts{justify-content:center}
+.bgfade{background:linear-gradient(180deg,rgba(8,26,48,.55),rgba(8,26,48,.62))!important}
+footer .credit{margin-top:4px;font-weight:600;color:var(--blue2)}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">
+    <svg aria-hidden="true" style="display:block;flex:none;box-shadow:0 0 0 1px #ffffff55;border-radius:10px" width="44" height="44" viewBox="0 0 44 44"><defs><linearGradient id="g8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4c5c"/><stop offset="1" stop-color="#0a2f3d"/></linearGradient></defs><rect width="44" height="44" rx="10" fill="url(#g8)"/><path d="M6 33Q22 24 38 33" fill="none" stroke="#5eead4" stroke-width="1.6" stroke-linecap="round"/><path d="M22 5c1.4 0 2.2 1.6 2.2 3.4v7.4l12.3 7.3v3.3l-12.3-3.8v7.3l3.6 2.8v2.6L22 33.7l-5.8 1.6v-2.6l3.6-2.8v-7.3L7.5 26.4v-3.3l12.3-7.3V8.4C19.8 6.6 20.6 5 22 5z" fill="#7fe3ff" transform="translate(22 17) scale(.6) rotate(30) translate(-22 -20)"/><path d="M14 38h16" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="2 2"/></svg>
+    <span>Tra cứu thiết bị<small>Nhà ga hành khách T1 Cảng HKQT Long Thành</small></span>
+  </a>
+  <button class="btn" id="mgBtn" type="button">Quản lý</button>
+</div></header>
+
+<section class="hero hasbg" id="hero"><div id="heroBg"><img class="bgimg" src="img/hero.jpg" alt=""><div class="bgfade"></div></div><div class="wrap">
+  <div>
+    <div class="kick">Nhà ga T1 Cảng hàng không quốc tế Long Thành</div>
+    <div class="kline"></div>
+    <h1>Tra cứu thiết bị</h1>
+    <p>Gõ mã băng tải, tủ điện, thang hoặc vị trí VDGS để xem thông số, tình trạng, tài liệu và vị trí trên bản vẽ.</p>
+    <div class="sbox" id="gSearch">
+      <form><input type="search" placeholder="Ví dụ: TB 1430.1.3, CCC_005, EL-12, VDGS 2-1" autocomplete="off" aria-label="Tìm thiết bị"><button class="btn pri" type="submit">Tìm</button></form>
+      <div class="sugg" hidden></div>
+    </div>
+  </div>
+  <div id="heroArt"><svg class="art" viewBox="0 0 600 300" role="img" aria-label="Minh họa nhà ga">
+    <rect width="600" height="300" fill="#0d2a52"/>
+    <path d="M40 190 Q300 70 560 190 Z" fill="#1a73e8"/>
+    <path d="M60 190 Q300 95 540 190" stroke="#f2f7ff" stroke-width="2" fill="none" opacity=".5"/>
+    <rect x="70" y="190" width="460" height="46" fill="#f2f7ff" opacity=".85"/>
+    <g fill="#0a2f5c"><rect x="90" y="200" width="30" height="26"/><rect x="130" y="200" width="30" height="26"/><rect x="170" y="200" width="30" height="26"/><rect x="210" y="200" width="30" height="26"/><rect x="250" y="200" width="100" height="36"/><rect x="360" y="200" width="30" height="26"/><rect x="400" y="200" width="30" height="26"/><rect x="440" y="200" width="30" height="26"/><rect x="480" y="200" width="30" height="26"/></g>
+    <path d="M0 236H600V300H0Z" fill="#12305a"/>
+    <path d="M0 268H600" stroke="#e7b84a" stroke-width="3" stroke-dasharray="18 14"/>
+    <g font-family="Montserrat,sans-serif" font-size="13" fill="#f2f7ff">
+      <circle cx="140" cy="160" r="5" fill="#fff"/><text x="150" y="156">BHS</text>
+      <circle cx="300" cy="128" r="5" fill="#fff"/><text x="310" y="124">Thang</text>
+      <circle cx="460" cy="160" r="5" fill="#fff"/><text x="470" y="156">HVAC</text>
+      <circle cx="420" cy="258" r="5" fill="#fff"/><text x="430" y="254">ASE · VDGS</text>
+    </g>
+    <path d="M470 60l60-12 6 6-22 10-6 14-6-2 2-12-30 8z" fill="#f2f7ff" opacity=".8"/>
+  </svg></div><div class="acts" id="heroActs"></div>
+</div></section>
+
+<main class="wrap" id="app"><p id="loading">Đang tải dữ liệu thiết bị…</p></main>
+
+<footer><div class="wrap">Tra cứu thiết bị theo hệ thống · Dữ liệu lấy từ danh mục thiết bị, danh sách tủ điện, hồ sơ thang và bản vẽ của đội kỹ thuật.<div class="credit">Đội Cơ-Điện lạnh phát triển</div></div></footer>
+
+<dialog id="lb" aria-label="Xem ảnh"><img alt=""><button class="btn" type="button" id="lbClose">Đóng</button></dialog>
+<dialog id="mg">
+  <h2>Quản lý</h2>
+  <p class="lead">Các phân hệ dự kiến, chưa hoạt động trong bản này.</p>
+  <div class="mods" id="mods"></div>
+  <button class="btn" type="button" id="mgClose">Đóng</button>
+</dialog>
+
+<script>
+{
+const ORIG='https://tra-cuu-thiet-bi-long-thanh-1.tpgcheck653.workers.dev/';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nz=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]/g,'');
+const J=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+const vdt=s=>{const p=String(s||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:(s||'')};
+const dday=s=>{const d=new Date(s+'T00:00:00');if(isNaN(d))return null;const t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/864e5)};
+const kdImgs=k=>{const r=KD&&KD[k];if(!r||!r.img)return[];return Array.from({length:r.img},(_,i)=>KDI[k+'_'+(i+1)]||('kd/'+k+'_'+(i+1)+'.jpg'))};
+function kdState(t){const k=KD&&KD[t.k];if(k&&k.img&&k.han){const n=dday(k.han);if(n!=null&&n>30)return null}
+  if(k&&k.han){const n=dday(k.han);if(n!=null){if(n<0)return{lv:'r',tx:'Hết hạn kiểm định '+vdt(k.han)+' (quá '+(-n)+' ngày)',sh:'Hết hạn'};if(n<=30)return{lv:'a',tx:'Sắp hết hạn kiểm định '+vdt(k.han)+(n?' (còn '+n+' ngày)':' (hôm nay)'),sh:'Sắp hết hạn'}}}
+  if(t.insp&&t.insp!=='Done'){const n=dday(t.insp);if(n!=null){if(n<0)return{lv:'r',tx:'Quá ngày dự kiến kiểm định '+vdt(t.insp)+' ('+(-n)+' ngày)',sh:'Quá ngày dự kiến'};if(n<=30)return{lv:'a',tx:'Sắp kiểm định '+vdt(t.insp)+(n?' (còn '+n+' ngày)':' (hôm nay)'),sh:'Sắp kiểm định'}}}
+  return null}
+function kdNotice(rows){const al=rows.map(t=>[t,kdState(t)]).filter(x=>x[1]).sort((a,b)=>(a[1].lv===b[1].lv?0:a[1].lv==='r'?-1:1)||a[0].k.localeCompare(b[0].k,'vi',{numeric:true}));
+  if(!al.length)return `<div class="kdn" style="border-color:#abefc6;background:#f6fef9"><h4 style="color:#067647;margin:0">Thông báo kiểm định: không có thang quá hạn hoặc sắp đến hạn trong 30 ngày.</h4></div>`;
+  const r=al.filter(x=>x[1].lv==='r').length,a=al.length-r;
+  return `<div class="kdn" role="alert"><h4><i></i>Thông báo kiểm định · ${r?r+' thang quá hạn':''}${r&&a?' · ':''}${a?a+' thang sắp đến hạn (30 ngày)':''}</h4><ul>${al.map(([t,x])=>`<li data-th="${t.i}" tabindex="0"><span class="st kd-${x.lv}">${esc(x.sh)}</span><b>${esc(t.k)}</b><span class="ok">${esc(t.type)} · ${esc(t.side)} · ${esc(x.tx)}</span></li>`).join('')}</ul></div>`}
+const kv=rows=>rows.filter(r=>r[1]!=null&&r[1]!=='').map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+const card=(t,body,extra='')=>body||extra?`<div class="panel"><h4>${esc(t)}</h4>${body?`<dl class="kv">${body}</dl>`:''}${extra}</div>`:'';
+
+const LB={w:'Rộng băng tải (mm)',v:'Tốc độ (m/s)',e:'Điện năng, tần số',m:'Động cơ',pw:'Công suất (kW)',b:'Phanh',l:'LMS',bl:'Dài dây đai (mm)',bw:'Rộng dây đai (mm)',bt:'Loại belt',bs:'Mã sản phẩm belt',ch:'Thay đổi so với thiết kế',u:'Đơn vị tính',boq:'BOQ',act:'Thực tế',df:'Chênh lệch',ok:'Đạt',ng:'Không đạt',nt:'Ghi chú thêm',dn:'Tên bản vẽ',dno:'Số bản vẽ / Activity number',mt:'Tên thiết bị'};
+const SC={'Đã lắp đặt (Điện + Cơ khí)':'#c6efce','Đã LĐ Điện, đã NT Cơ khí':'#a9d08e','Đang nghiệm thu CK':'#ffeb9c','Đang nghiệm thu Điện':'#ffe08a','Đang T&C':'#bdd7ee','Đang lắp đặt':'#f8cbad','Chưa cập nhật':'#d9d9d9'};
+const stb=s=>`<span class="st" style="background:${SC[s]||'#d9d9d9'}">${esc(s)}</span>`;
+const FLN={GF:'Tầng trệt (GF)',GPF:'Tầng trệt sàn kỹ thuật (GPF)','1F':'Tầng 1','2F':'Tầng 2','3F':'Tầng 3','4F':'Tầng 4'},SDN={W:'Tây',E:'Đông',C:'Giữa'};
+const TN={TB:'Băng tải ICS',LWC:'Carrier LWC',LRJ:'LRJ',CCC:'Tủ CCC',TSS:'TSS',PTS:'PTS',TTS:'TTS',MSO:'MSO',BF:'BF',PSS:'PSS'};
+
+let KDI={},PB=[];let D,EL,MAPS,POS,LIB,PP,TH,TM,KD,OM,VD,OMT=null,GT=[],HV=[],HVP={},HVI={};
+const MBY={},MI={};
+const S={sys:'',tab:'find',cur:null,f:{},lim:150,lkey:'',lcat:''};
+
+/* ---------- drawing viewer ---------- */
+function viewer(box,list,start){
+  // list: [{src,title,mk:[x,y,ap]?,hits:[[x,y]]}]
+  if(!list.length){box.innerHTML='<p class="note">Chưa có bản vẽ cho mục này.</p>';return}
+  box.innerHTML=`<div class="vbar vt">${list.length>1?list.map((m,i)=>`<button type="button" class="btn" data-j="${i}">${m.mk?'● ':''}${esc(m.title)}</button>`).join(''):`<span class="note" style="margin:0">${esc(list[0].title)}</span>`}</div>
+  <div class="vbar"><button class="btn" data-z="out" type="button" aria-label="Thu nhỏ">−</button><button class="btn" data-z="fit" type="button">Vừa khung</button><button class="btn" data-z="in" type="button" aria-label="Phóng to">+</button><button class="btn" data-z="go" type="button">Về vị trí</button><button class="btn" data-z="dim" type="button">Bật/tắt làm tối nền</button><a class="btn" data-z="open" target="_blank" rel="noopener">Mở ảnh gốc</a></div>
+  <div class="vw"><div class="iw"><img alt=""></div><div class="dim"></div><div class="vload">Đang tải bản vẽ…</div></div>`;
+  const vw=box.querySelector('.vw'),iw=box.querySelector('.iw'),im=iw.querySelector('img'),ld=box.querySelector('.vload'),dm=box.querySelector('.dim');
+  let cur=-1,NW=0,NH=0,s=1,x=0,y=0,s0=1;
+  const apply=()=>{iw.style.transform=`translate(${x}px,${y}px) scale(${s})`;iw.querySelectorAll('.mk,.pt').forEach(m=>m.style.transform=`scale(${1/s})`);vw.classList.toggle('zl',s>=s0*2.5);const m=cur>=0&&NW&&list[cur].mk;dm.style.background=m?`radial-gradient(circle at ${x+m[0]*NW*s}px ${y+m[1]*NH*s}px,rgba(8,30,60,0) 55px,rgba(8,30,60,.55) 150px)`:'none'};
+  const fit=()=>{const W=vw.clientWidth,H=vw.clientHeight;s0=Math.min(W/NW,H/NH);s=s0;x=(W-NW*s)/2;y=(H-NH*s)/2;apply()};
+  const zoomAt=(cx,cy,ns)=>{ns=Math.max(s0*.5,Math.min(Math.max(3,s0*14),ns));x=cx-(cx-x)*ns/s;y=cy-(cy-y)*ns/s;s=ns;apply()};
+  const goMk=()=>{const m=list[cur].mk;if(!m){fit();return}const ns=Math.max(s0*4,.55),W=vw.clientWidth,H=vw.clientHeight;s=Math.min(ns,s0*14);x=W/2-m[0]*NW*s;y=H/2-m[1]*NH*s;apply()};
+  const load=i=>{cur=i;ld.hidden=false;box.querySelectorAll('.vt .btn').forEach(b=>b.classList.toggle('on',+b.dataset.j===i));
+    iw.querySelectorAll('.mk,.pt').forEach(m=>m.remove());NW=0;dm.style.background='none';const op=box.querySelector('[data-z=open]');
+    im.onload=()=>{ld.hidden=true;NW=im.naturalWidth;NH=im.naturalHeight;iw.style.width=NW+'px';iw.style.height=NH+'px';
+      const L=list[i];(L.hits||[]).forEach(h=>{const e=document.createElement('div');e.className='mk sm';e.style.left=h[0]*100+'%';e.style.top=h[1]*100+'%';iw.appendChild(e)});
+      (L.pts||[]).forEach(p=>{const e=document.createElement('button');e.type='button';e.className='pt'+(p.on?' on':'');e.style.left=p.x*100+'%';e.style.top=p.y*100+'%';e.dataset.id=p.id;e.title=p.t||p.l;e.innerHTML='<span>'+esc(p.l)+'</span>';iw.appendChild(e)});
+      if(L.mk){const e=document.createElement('div');e.className='mk'+(L.mk[2]?' ap':'');e.style.left=L.mk[0]*100+'%';e.style.top=L.mk[1]*100+'%';iw.appendChild(e)}
+      fit();if(L.mk)goMk()};
+    im.onerror=()=>{ld.textContent='Không tải được bản vẽ.'};const sr=list[i].src;Promise.resolve(typeof sr==='function'?sr():sr).then(u=>{if(cur===i){im.src=u;op.href=u}}).catch(()=>{ld.textContent='Không tải được bản vẽ.'})};
+  iw.addEventListener('click',e=>{const p=e.target.closest('.pt');if(p&&list[cur].onPt){e.stopPropagation();list[cur].onPt(+p.dataset.id)}});
+  box.querySelector('.vt').onclick=e=>{const b=e.target.closest('[data-j]');if(b)load(+b.dataset.j)};
+  box.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const z=b.dataset.z,W=vw.clientWidth/2,H=vw.clientHeight/2;if(z==='in')zoomAt(W,H,s*1.6);else if(z==='out')zoomAt(W,H,s/1.6);else if(z==='fit')fit();else if(z==='go')goMk();else if(z==='dim')vw.classList.toggle('nodim')});
+  vw.addEventListener('wheel',e=>{e.preventDefault();const r=vw.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,s*Math.exp(-e.deltaY*.0015))},{passive:false});
+  const P=new Map();let pd=0;
+  vw.addEventListener('pointerdown',e=>{if(e.target.closest('.pt'))return;vw.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);vw.classList.add('drag');if(P.size===2){const [a,b]=[...P.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+  vw.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);
+    if(P.size===1){x+=e.clientX-o[0];y+=e.clientY-o[1];apply()}else if(P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=vw.getBoundingClientRect();if(pd)zoomAt((a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top,s*d/pd);pd=d}});
+  const up=e=>{P.delete(e.pointerId);pd=0;if(!P.size)vw.classList.remove('drag')};
+  vw.addEventListener('pointerup',up);vw.addEventListener('pointercancel',up);
+  vw.addEventListener('dblclick',e=>{const r=vw.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,s*2)});
+  load(Math.max(0,start|0));
+}
+let MPK={};const PKC={};
+const mapSrc=id=>MPK[id]||'maps/map_'+String(id).padStart(3,'0')+'.jpg';
+function bhsMaps(p,pos,plc){
+  const hits=plc?(PP[String(plc).toUpperCase()]||[]):[];
+  const ids=[...new Set([...(MBY[p]||[]),...hits.map(h=>h[0])])].filter(id=>MI[id]);
+  if(pos&&MI[pos[0]]&&!ids.includes(pos[0]))ids.unshift(pos[0]);
+  const list=ids.map(id=>({src:mapSrc(id),title:MI[id].title,mk:pos&&pos[0]===id?[pos[1],pos[2],pos[3]]:null,hits:hits.filter(h=>h[0]===id).map(h=>[h[1],h[2]])}));
+  list.forEach(l=>{if(!l.mk&&l.hits.length){l.mk=[...l.hits.shift(),0]}});
+  const st=list.findIndex(l=>l.mk);return [list,st<0?0:st];
+}
+
+/* ---------- O&M ---------- */
+const omUrl=(id,p)=>ORIG+OM.base+encodeURIComponent(id)+'.pdf'+(p?'#page='+p:'');
+const omShort=t=>t.replace(/^(TTT|RAW) - /,'').replace(/ - Maintenance [Mm]anual/,' · Bảo trì').replace(/ - Alignment Manual/,' · Căn chỉnh');
+const omLink=(id,p)=>{const d=OM.docs[id];return `<a class="chip" href="${omUrl(id,p)}" target="_blank" rel="noopener">${esc(omShort(d.t).slice(0,70))}<small>${esc(d.c)} · ${d.p} trang${p?' · trang '+p:''}</small></a>`};
+
+/* ---------- search ---------- */
+function searchAll(q,sys){const s=nz(q);if(s.length<2)return[];const out=[];
+  if(!sys||sys==='bhs'){for(const d of D){if(d.n.includes(s))out.push({k:d.k,n:d.n,m:(TN[d.t]||d.t)+' · '+d.kh,go:()=>openDev(d)});if(out.length>400)break}
+    for(const e of EL)if(e.kk.includes(s)||nz(e.vn).includes(s)||nz(e.plc).includes(s))out.push({k:e.n,n:e.kk,m:'Thiết bị điện · '+e.model+(e.vn?' · '+e.vn:''),go:()=>openEl(e)})}
+  if(!sys||sys==='thang')for(const t of TH)if(nz(t.k).includes(s)||nz(t.type+t.area).includes(s))out.push({k:t.k,n:nz(t.k),m:t.type+' · '+t.side+' · '+t.area,go:()=>openTh(t)});
+  if(!sys||sys==='hvac')for(const r of HV)if(nz(r.k).includes(s)||nz(r.mo||'').includes(s))out.push({k:r.k,n:nz(r.k),m:'HVAC · '+r.t+' · Tầng '+r.fl+(r.kv?' · '+r.kv:''),go:()=>openHv(r)});
+  if(!sys||sys==='mahieu')for(const g of GT)if(nz(g.k).includes(s)||(s.length&&String(g.n)===s)||nz(g.zone+g.floor).includes(s))out.push({k:g.k,n:nz(g.k),m:'Gate · '+g.floor+' · '+g.zone,go:()=>openGt(g)});
+  if(!sys||sys==='ase')for(const b of PB)if(nz(b.k).includes(s)||nz('FLB '+b.st).includes(s)||(b.x2&&(nz(b.x2.ma).includes(s)||nz(pbMh(b.x2)).includes(s))))out.push({k:b.k,n:nz(b.k),m:'Cầu dẫn hành khách (PBB) · vị trí đỗ '+b.st+' · FLB '+b.st,go:()=>openPb(b)});
+  if(!sys||sys==='ase')for(const v of VD)if(nz(v.l).includes(s)||nz(v.id).includes(s)||nz(v.sn).includes(s)||nz(v.gt).includes(s))out.push({k:v.l,n:nz(v.l),m:'VDGS · '+v.f+(v.gt?' · '+v.gt:'')+(v.sn?' · S/N '+v.sn:''),go:()=>openVd(v)});
+  return out.sort((a,b)=>(b.n.startsWith(s)-a.n.startsWith(s))||(b.n.replace(/^vdgs/,'').startsWith(s)-a.n.replace(/^vdgs/,'').startsWith(s))||a.k.localeCompare(b.k,'en',{numeric:true})).slice(0,14)}
+function bindSearch(box,sys){const inp=box.querySelector('input'),sg=box.querySelector('.sugg');let hits=[],hi=0;
+  const draw=()=>{hits=searchAll(inp.value,sys);hi=0;paint()};
+  const paint=()=>{sg.hidden=inp.value.trim().length<2;sg.innerHTML=hits.map((h,i)=>`<button type="button" data-i="${i}" class="${i===hi?'hi':''}"><b>${esc(h.k)}</b><span>${esc(h.m)}</span></button>`).join('')||'<div class="empty">Không tìm thấy thiết bị.</div>'};
+  inp.addEventListener('input',draw);
+  inp.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(hits.length){hi=(hi+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;paint()}}else if(e.key==='Escape')sg.hidden=true});
+  sg.addEventListener('click',e=>{const b=e.target.closest('button');if(b){sg.hidden=true;hits[+b.dataset.i].go()}});
+  box.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(!hits.length)draw();if(hits[hi]){sg.hidden=true;inp.blur();hits[hi].go()}});
+  document.addEventListener('click',e=>{if(!box.contains(e.target))sg.hidden=true});
+}
+function nav(sys,fn){S.cur=fn;if(location.hash.slice(1)!==sys){S.skipReset=true;location.hash=sys}else render()}
+const openDev=d=>{S.tab='find';nav('bhs',{t:'dev',d})};
+const openEl=e=>{S.tab='find';nav('bhs',{t:'el',d:e})};
+const openTh=t=>nav('thang',{t:'th',d:t});
+const openVd=v=>{S.atab='vdgs';nav('ase',{t:'vd',d:v})};
+const openPb=b=>{S.atab='pbb';S.pbsel='pbb-'+b.st+'l'+b.b;nav('ase',null)};
+const pbPts=sel=>PB.map((b,i)=>({x:b.x,y:b.y,l:b.st+'-'+b.b,t:b.k+(b.x2?' · '+b.x2.mh:''),id:i,on:b===sel}));
+const pbPick=i=>{openPb(PB[i]);setTimeout(()=>$('#det')?.scrollIntoView({behavior:'smooth'}),60)};
+// mô hình 3D PBB (pbb3d/model.html): số đoạn ống, thu ngắn, kéo dài (m), mã hiệu thực tế theo bảng gate của chủ đầu tư
+const P3={"1-1":[2,25.3,38.3,"A2-383 PW"],"1-2":[3,22.5,43.1,"A3-431 PW"],"2-1":[3,23.8,45.6,"A3-456 PW"],"2-2":[3,22.5,43.1,"A3-431 PW"],"3-1":[2,25.3,38.3,"A2-383 PW"],"3-2":[3,21.6,40.4,"A3-404 PW"],"4-1":[3,23.8,45.6,"A3-456 PW"],"4-2":[3,22.5,43.1,"A3-431 PW"],"5-1":[3,23.8,45.6,"A3-456 PW"],"5-2":[3,22.5,43.1,"A3-431 PW"],"6-1":[2,25.3,38.3,"A2-383 PW"],"6-2":[3,21.6,40.4,"A3-404 PW"],"7-1":[2,25.3,38.3,"A2-383 PW"],"7-2":[3,22.5,43.1,"A3-431 PW"],"8-1":[3,23.8,45.6,"A3-456 PW"],"8-2":[3,22.5,43.1,"A3-431 PW"],"9-1":[3,22.2,42.2,"A3-422 PW"],"9-2":[3,23.8,45.6,"A3-456 PW"],"10-1":[2,25.3,38.3,"A2-383 PW"],"10-2":[3,21.6,40.4,"A3-404 PW"],"11-1":[2,25.3,38.3,"A2-383 PW"],"11-2":[3,22.2,42.2,"A3-422 PW"],"12-1":[3,22.2,42.2,"A3-422 PW"],"12-2":[3,23.8,45.6,"A3-456 PW"],"13-1":[3,23.8,45.6,"A3-456 PW"],"13-2":[3,22.5,43.1,"A3-431 PW"],"14-1":[2,25.3,38.3,"A2-383 PW"],"14-2":[3,22.5,43.1,"A3-431 PW"],"15-1":[2,25.3,38.3,"A2-383 PW"],"15-2":[3,22.5,42.2,"A3-422 PW (LM)"],"16-1":[3,19.5,34.0,"A3-340 PW"],"16-2":[3,21.6,40.4,"A3-404 PW"],"17-1":[3,19.5,34.0,"A3-340 PW"],"17-2":[3,21.3,38.6,"A3-386 PW (LM)"],"18-1":[2,25.3,38.3,"A2-383 PW"],"18-2":[3,22.2,42.2,"A3-422 PW"],"19-1":[3,23.8,45.6,"A3-456 PW"],"19-2":[3,22.5,43.1,"A3-431 PW"],"20-1":[2,25.3,38.3,"A2-383 PW"],"20-2":[3,22.5,43.1,"A3-431 PW"],"21-1":[3,22.2,42.2,"A3-422 PW"],"21-2":[3,22.5,43.1,"A3-431 PW"],"22-1":[3,22.5,43.1,"A3-431 PW"],"22-2":[3,23.8,45.6,"A3-456 PW"],"23-1":[3,21.0,38.6,"A3-386 PW"],"23-2":[3,21.6,40.4,"A3-404 PW"],"24-1":[3,23.8,45.6,"A3-456 PW"],"24-2":[3,22.5,43.1,"A3-431 PW"],"25-1":[2,25.3,38.3,"A2-383 PW"],"25-2":[3,22.5,43.1,"A3-431 PW"],"26-1":[2,25.3,38.3,"A2-383 PW"],"26-2":[3,21.6,40.4,"A3-404 PW"],"27-1":[3,23.8,45.6,"A3-456 PW"],"27-2":[3,22.5,43.1,"A3-431 PW"],"28-1":[3,23.8,45.6,"A3-456 PW"],"28-2":[3,22.5,43.1,"A3-431 PW"],"29-1":[2,25.3,38.3,"A2-383 PW"],"29-2":[3,21.6,40.4,"A3-404 PW"],"30-1":[2,25.3,38.3,"A2-383 PW"],"30-2":[3,22.5,43.1,"A3-431 PW"],"31-1":[3,23.8,45.6,"A3-456 PW"],"31-2":[3,22.5,43.1,"A3-431 PW"],"32-1":[2,25.3,38.3,"A2-383 PW"],"32-2":[3,22.5,43.1,"A3-431 PW"]};
+const pb3d=b=>{const p=P3[b.st+'-'+b.b];if(!p)return'';const u=new URLSearchParams({embed:1,n:p[0],min:p[1],max:p[2],id:b.k,model:p[3]});
+ return `<div class="panel" style="margin-top:14px"><h4>Mô hình 3D · ${p[0]} đoạn ống · ${esc(p[3])} · vươn ${p[1]}–${p[2]} m</h4><iframe class="asef pb3f" src="pbb3d/model.html?${u}" title="Mô hình 3D ${esc(b.k)}" allow="fullscreen" allowfullscreen loading="lazy"></iframe><p class="note" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button type="button" class="btn" data-pb3fs>Mở toàn màn hình</button>Kéo để xoay, cuộn để phóng to. Bấm vào chi tiết để xem bản vẽ Fig và danh mục linh kiện. Chiều dài từng đoạn ống được suy ra từ độ vươn nên chỉ là ước lượng.</p></div>`};
+// Hệ PBB: trang bản đồ + tra cứu + 3D (pbb3d/index.html); S.pbsel mở sẵn một cầu, ví dụ pbb-1l1
+const pbbApp=()=>{const h=S.pbsel?'#'+S.pbsel:'';S.pbsel='';return `<div class="filters" style="margin:0 0 8px"><button type="button" class="btn" data-pb3fs>Mở toàn màn hình</button><span class="note" style="margin:0">Gõ mã cầu (ví dụ PBB 1L1) để cầu đó nhấp nháy trên bản đồ, bấm vào để xem thông số và mô hình 3D.</span></div><iframe class="asef pb3f" src="pbb3d/index.html${h}" title="Hệ PBB: bản đồ, tra cứu và mô hình 3D" allow="fullscreen" allowfullscreen></iframe>`};
+const pb3dView=()=>`<div class="filters" style="margin:0 0 8px"><button type="button" class="btn" data-pb3fs>Mở toàn màn hình</button><span class="note" style="margin:0">Mô hình mẫu cầu 3 đoạn ống, dựng theo từng Fig trong danh mục linh kiện Section 05. Mô hình 3D của từng cầu có trong trang chi tiết của cầu đó, ở tab Hệ PBB.</span></div><iframe class="asef pb3f" src="pbb3d/model.html?embed=1" title="Mô hình 3D PBB theo từng Fig" allow="fullscreen" allowfullscreen></iframe>`;
+const pbLoai=x=>{const m=/sang (\d) đoạn/.exec(x.chg||'');return m?m[1]+' đoạn':x.loai};
+const pbGrp=x=>/sang \d đoạn/.test(x.chg)?'Đổi từ cầu 2 đoạn sang 3 đoạn':/A380/.test(x.chg)?'Đổi mẫu phù hợp cặp tàu A380':/chiều dài/.test(x.chg)?'Thay đổi chiều dài cầu ống':'Thay đổi khác';
+function pbChgBox(){const ch=PB.filter(b=>b.x2&&b.x2.doi);if(!ch.length)return '';const G={};ch.forEach(b=>(G[pbGrp(b.x2)]=G[pbGrp(b.x2)]||[]).push(b));
+  return `<div class="kdn" style="border-color:#fbc56b;background:#fffaeb"><h4 style="color:#7a2e0e"><i style="background:#f79009;animation:none"></i>${ch.length}/${PB.length} cầu PBB thay đổi thông số thực tế so với BOQ</h4><ul>${Object.entries(G).map(([g,l])=>`<li style="cursor:default;display:block"><b>${esc(g)}</b> (${l.length} cầu): ${l.map(b=>`<button type="button" class="btn" style="padding:2px 8px;margin:2px" data-pbx="${PB.indexOf(b)}" title="${esc(b.x2.chg.replace(/\n/g,' '))}">${esc(b.k)} · ${esc(b.x2.mh)} → ${esc(pbMh(b.x2))}</button>`).join('')}</li>`).join('')}</ul><p class="note" style="margin:8px 0 0">Theo file danh mục PBB. Bấm một cầu để xem chi tiết và vị trí.</p></div>`}
+const pbMh=x=>{const m=/Mã hiệu:\s*([^\n]+)/.exec(x.chg||'');return m?m[1].trim():x.mh};
+const openGt=g=>nav('mahieu',{t:'gt',d:g});
+const openHv=r=>nav('hvac',{t:'hv',d:r});
+
+/* ---------- detail views ---------- */
+function devDetail(d){
+  const om=OM.types[d.t]?OM.types[d.t].concat(OM.common):[];
+  const id=kv([['Mã thiết bị',d.k],['Loại',(TN[d.t]||'')+' ('+d.t+')'],['PLC',d.p],['Vùng',d.z],['Khu vực',d.kh],['Vị trí',d.vt],['Tên thiết bị',d.mt]]);
+  const sp=kv(['w','v','e','m','pw','b','l','bl','bw','bt','bs'].map(k=>[LB[k],d[k]]));
+  const st=kv([...['u','boq','act','df','ok','ng','ch','nt'].map(k=>[LB[k],d[k]])]);
+  const bv=kv(['dn','dno'].map(k=>[LB[k],d[k]]));
+  const src=kv([['File',d.f],['Sheet / dòng',d.s+' / '+d.r]]);
+  const alt=d.alt?`<div class="panel" style="margin-top:14px"><h4>Mã này còn xuất hiện ở ${d.alt.length} nguồn khác</h4><div class="scroll"><table class="stack"><thead><tr><th>File</th><th>Sheet / dòng</th><th>Khu vực</th><th>Thực tế</th></tr></thead><tbody>${d.alt.map(a=>`<tr><td>${esc(a.f)}</td><td>${esc(a.s)} / ${esc(a.r)}</td><td>${esc(a.kh)}</td><td>${esc(a.act??'')}</td></tr>`).join('')}</tbody></table></div></div>`:'';
+  return `<div class="dhead" id="det"><h3>${esc(d.k)}</h3></div>${phPanel('dev:'+d.k)}
+  ${om.length?`<div class="panel" style="margin-top:14px"><h4>Tài liệu O&amp;M cho ${esc(d.t)}</h4><div class="chips">${om.map(i=>omLink(i)).join('')}</div></div>`:''}
+  <div class="panel" style="margin-top:14px"><h4>Vị trí trên bản vẽ · PLC ${esc(d.p)} (${esc(d.kh)})</h4><div id="vw1"></div><p class="note">Vị trí thiết bị được làm sáng và nhấp nháy trên bản vẽ: vòng đỏ là vị trí theo mã đọc được trên bản vẽ. Vòng xanh nét đứt là vị trí gần đúng theo vùng. Kéo để di chuyển, cuộn hoặc chụm hai ngón để phóng to.</p></div>
+  <div class="cards">${card('Nhận diện',id)}${card('Thông số kỹ thuật',sp)}${card('Số lượng',st)}${card('Bản vẽ',bv)}${card('Nguồn dữ liệu',src)}</div>${alt}`}
+function elDetail(e){
+  const rel=[];const em=LIB.em||{};const fs=e.fl==='GF'?'GF-'+e.side:e.fl==='1F'?'1F':e.fl==='2F'?'2F-'+e.side:'';
+  if(em[fs]!=null)rel.push(['LIB:EM',em[fs],'Mặt bằng tủ EM · '+(FLN[e.fl]||e.fl)+' · '+(SDN[e.side]||e.side)]);
+  const pm=/PDP-(\d+)/.exec(e.n||'');if(e.model==='PDP'&&pm)rel.push(['LIB:PDP'+pm[1],null,'Bản vẽ tủ '+e.n]);
+  else if(e.fg&&/^BHS-PDP-\d+/.test(e.fg)){const m=/PDP-(\d+)/.exec(e.fg);rel.push(['LIB:PDP'+m[1],null,'Tủ cấp nguồn '+e.fg])}
+  if(e.model==='CCC'){const k={'CCC Master':['CCC19','Tủ CCC19 Master'],'CCC Slave':['CCC22','Tủ CCC22 Slave'],'CCC Safety':['CCC01','Tủ Safety CCC01']}[e.cls];if(k)rel.push(['LIB:V-'+k[0],null,k[1]])}
+  const rr=rel.filter(x=>(MBY[x[0]]||[]).length);
+  const am=/^(\d{4})\./.exec(e.plc||'');
+  return `<div class="dhead" id="det"><h3>${esc(e.n)}</h3><span class="st" style="background:#bdd7ee">${esc(e.model)}</span>${e.cab?'<span class="st" style="background:#c6efce">Có trong danh sách tủ điện</span>':''}</div>${phPanel('el:'+e.n)}
+  <div class="cards">${card('Nhận diện',kv([['Tên thiết bị',e.n],['Loại (model)',e.model],['Tên tiếng Việt',e.vn],['STT',e.stt],['Địa chỉ PLC',e.plc]]))}${card('Vị trí',kv([['Tầng',FLN[e.fl]||e.fl],['Hướng',SDN[e.side]||e.side],['Vị trí',e.loc]]))}${card('Nguồn điện và mạng',kv([['Nguồn điện',e.pw],['Nguồn cấp (feeder)',e.feed],['Nhóm nguồn tổng',e.fg],['Phân loại tủ',e.cls],['Số node mạng',e.nodes]]))}${card('Bản vẽ và ghi chú',kv([['Tên bản vẽ',e.dwg],['Ghi chú',String(e.note||'').replace(/ \| /g,'\n')]]))}</div>
+  ${rr.length?`<div class="panel" style="margin-top:14px"><h4>Bản vẽ liên quan</h4><div class="chips">${rr.map(x=>`<button type="button" class="chip" data-lib="${esc(x[0])}" data-s="${x[1]??''}">${esc(x[2])}</button>`).join('')}</div></div>`:''}
+  ${am?`<div class="panel" style="margin-top:14px"><h4>Vị trí trên bản vẽ · khu ${esc(am[1])}</h4><div id="vw1"></div></div>`:''}`}
+
+const GFL=[['gf','Tầng trệt (GF)','LTIA_PTB_I_SI_GF_XX_0001','GF'],['1f','Tầng 1 (1F)','LTIA_PTB_I_SI_1F_XX_0001','1F'],['2f','Tầng 2 (2F)','LTIA_PTB_I_SI_2F_XX_0001','2F']];
+const hvSrc=k=>HVI[k]||('hvac/h'+k.replace(':','_')+'.jpg');
+const hvTitle=k=>{const p=HVP[k]||[];return (p[0]||'')+' · '+(p[1]||'')};
+const HFL=['PIT','GF','1F','2F','3F','4F','FLB'],HFN={PIT:'Tầng hầm kỹ thuật (PIT)',GF:'Tầng trệt (GF)','1F':'Tầng 1','2F':'Tầng 2','3F':'Tầng 3','4F':'Tầng 4',FLB:'Cầu ống lồng (FLB)'};
+function hvList(){
+  const f=S.f,rows=HV.filter(r=>(!f.t||r.t===f.t)&&(!f.fl||r.fl===f.fl)&&(!f.loc||(f.loc==='y')===(r.p.length>0)));
+  const opt=(k,l,vals,nm)=>{const c={};HV.forEach(r=>{c[r[k]]=(c[r[k]]||0)+1});return `<select data-f="${k}" aria-label="${l}"><option value="">${l}: tất cả</option>${vals.filter(v=>c[v]).map(v=>`<option value="${esc(v)}" ${f[k]===v?'selected':''}>${esc(nm?nm[v]||v:v)} · ${c[v]}</option>`).join('')}</select>`};
+  const nloc=HV.filter(r=>r.p.length).length;
+  return `<div class="filters">${opt('t','Loại',['AHU','FCU','Quạt'])}${opt('fl','Tầng',HFL,HFN)}<select data-f="loc" aria-label="Vị trí"><option value="">Vị trí trên bản vẽ: tất cả</option><option value="y" ${f.loc==='y'?'selected':''}>Đã tìm thấy · ${nloc}</option><option value="n" ${f.loc==='n'?'selected':''}>Chưa tìm thấy · ${HV.length-nloc}</option></select></div>
+  <div class="panel"><p class="lead" style="margin:0 0 6px"><b style="color:var(--ink)">${rows.length.toLocaleString('vi')}</b> thiết bị phù hợp</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Loại</th><th>Tầng</th><th>Khu vực</th><th>Model duyệt</th><th>SL</th><th>Bản vẽ</th></tr></thead><tbody>
+  ${rows.slice(0,S.lim).map(r=>`<tr data-i="${r.i}" tabindex="0"><td><b>${esc(r.k)}</b></td><td>${esc(r.t)}</td><td>${esc(r.fl)}</td><td>${esc(r.kv??'')}</td><td>${esc(r.mo??'')}</td><td>${esc(r.q??'')}</td><td>${r.p.length?r.p.length+' bản vẽ':'<span style="color:var(--muted)">chưa thấy</span>'}</td></tr>`).join('')}</tbody></table></div>
+  ${rows.length>S.lim?`<button class="btn" id="more" type="button" style="margin-top:10px">Xem thêm (còn ${(rows.length-S.lim).toLocaleString('vi')})</button>`:''}</div>`}
+function hvDetail(r){
+  const pl=r.p.length?`<div id="vw1"></div><p class="note">Vị trí nhãn thiết bị được làm sáng và nhấp nháy. Mặt bằng ống gió/ống nước xếp trước, sơ đồ nguyên lý xếp sau; dùng nút chuyển trang để xem các bản vẽ khác có thiết bị này.</p>`:`<p class="note">Chưa tìm thấy mã này trên bản vẽ cơ khí (MVAC Volume 01, 02). Mã trên bản vẽ có thể được ghi khác hoặc tách dòng.</p>`;
+  return `<div class="dhead" id="det"><h3>${esc(r.k)}</h3><span class="st" style="background:#d6e6fb">${esc(r.t)} · Tầng ${esc(r.fl)}</span></div>
+  <div class="panel" style="margin-top:14px"><h4>Vị trí trên bản vẽ</h4>${pl}</div>${phPanel('hv:'+r.k)}
+  <div class="cards">${card('Nhận diện',kv([['Mã',r.k],['Loại',r.t+(r.ty?' · '+r.ty:'')],['Tầng',HFN[r.fl]||r.fl],['Khu vực',r.kv]]))}
+  ${card('Thiết bị',kv([['Model theo BOQ',r.boq],['Model đệ trình được duyệt',r.mo],['Số lượng',r.q],['Hồ sơ phê duyệt',r.hs],['Ghi chú',r.gc]]))}
+  ${card('Bản vẽ có thiết bị',r.p.length?kv(r.p.map(([k,pts])=>[(HVP[k]||[])[0],(HVP[k]||[])[1]+(pts.length>1?' ('+pts.length+' vị trí)':'')])):'<p class="note">Chưa tìm thấy.</p>')}</div>`}
+function gtList(){
+  const f=S.f,keys=[['fl','Tầng'],['zone','Khu vực']];
+  const rows=GT.filter(g=>(!f.fl||g.fl===f.fl)&&(!f.zone||g.zone===f.zone));
+  const vals=k=>[...new Set(GT.map(g=>g[k]))];
+  const byFl=GFL.map(x=>[x[1],GT.filter(g=>g.fl===x[3]).length]);
+  return `<div class="filters">${keys.map(([k,l])=>`<select data-f="${k}" aria-label="${l}"><option value="">${l}: tất cả</option>${vals(k).sort().map(v=>`<option value="${esc(v)}" ${f[k]===v?'selected':''}>${esc(k==='fl'?FLN[v]||v:v)}</option>`).join('')}</select>`).join('')}</div>
+  ${S.cur?'':`<div class="panel" style="margin-bottom:14px"><h4>Mặt bằng phân bổ gate</h4><div id="vw1"></div><p class="note">Tìm hoặc chọn một gate trong bảng để làm sáng vị trí của gate đó trên bản vẽ.</p></div>`}
+  <div class="panel"><p class="lead" style="margin:0 0 10px"><b style="color:var(--ink)">${rows.length}</b> gate · ${byFl.map(([a,b])=>a+': '+b).join(' · ')}</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Gate</th><th>Tầng</th><th>Khu vực</th><th>Bản vẽ</th></tr></thead><tbody>
+  ${rows.map(g=>`<tr data-i="${g.i}" tabindex="0"><td><b>${esc(g.k)}</b></td><td>${esc(g.floor)}</td><td>${esc(g.zone)}</td><td>${esc(g.sheet)}</td></tr>`).join('')}</tbody></table></div></div>`}
+function gtDetail(g){
+  const same=GT.filter(o=>o.fl===g.fl&&o.zone===g.zone&&o!==g).map(o=>o.n).join(', ');
+  return `<div class="dhead" id="det"><h3>${esc(g.k)}</h3><span class="st" style="background:#d6e6fb">${esc(g.floor)}</span></div>
+  <div class="panel" style="margin-top:14px"><h4>Vị trí trên mặt bằng</h4><div id="vw1"></div><p class="note">Chỉ gate đang tra cứu được làm sáng và nhấp nháy trên bản vẽ tầng của gate.</p></div>${phPanel('gt:'+g.k)}
+  <div class="cards">${card('Nhận diện',kv([['Mã',g.k],['Tầng',g.floor],['Khu vực',g.zone],['Gate cùng tầng, cùng khu vực',same||'—']]))}
+  ${card('Bản vẽ',kv([['Số bản vẽ',g.sheet],['Tên bản vẽ','Mặt bằng đồ họa và bảng hiệu'],['Nguồn','Bản vẽ mã hiệu hạ tầng phục vụ hành khách trong nhà ga.pdf']]))}</div>`}
+const STN={EL:['Giàn chì','Ray dẫn hướng','Cửa tầng','Máy kéo, tủ điện','Điện dọc hố','Đối trọng','Cabin','Thả cáp','Lắp đặt khung bao cửa tầng','Vận hành tốc độ định mức'],X:['Hạ thang vào hố','Nối thang và các chi tiết','Rail kính, rail tay vịn','Kính, tay vịn','Đấu nối nguồn tạm, vận hành tay','Lắp và hiệu chỉnh các SW an toàn','Lắp đặt step và lược','Vận hành và canh chỉnh','Ốp ngoại thất','Kính chống rơi']};
+const stepsHtml=t=>t.st?`<ul class="stp">${t.st.map((v,i)=>`<li class="${v==='Done'?'d':v==='On-going'?'o':''}"><i></i>${esc((t.g==='EL'?STN.EL:STN.X)[i])}<span class="note" style="margin:0">· ${v==='Done'?'Xong':v==='On-going'?'Đang làm':v==='Chưa'?'Chưa làm':'—'}</span></li>`).join('')}</ul>`:'';
+const oratCard=t=>{const o=t.orat;if(!o)return'';const sv=v=>v&&/^\d{4}-/.test(v)?vdt(v):v==='Done'?'Đã xong':v;return card('Chương trình ORAT',kv([['Thuộc khu vực ORAT',o.inz?'Có':'Không'],['Mã kịch bản',o.code],['Kịch bản thử nghiệm',o.name],['Ngày thực hiện ORAT',sv(o.date)],['Kế hoạch kiểm định',sv(o.kplan)],['Nhà thầu báo cáo: kế hoạch KĐ',sv(o.plan)],['Tình trạng KĐ thực tế',sv(o.st)],['Ngày KĐ thực tế',sv(o.kdd)]]))};
+const dfCard=t=>(t.df||[]).map((d,i)=>card('Lỗi / quan sát'+(t.df.length>1?' '+(i+1):''),kv([['Loại',d.type],['Vị trí',d.loc],['Mô tả',d.desc],['Ngày phát hành',vdt(d.issued)],['Hạn khắc phục',vdt(d.due)],['Phụ trách',d.who],['Giải pháp',d.plan],['Trạng thái / ngày đóng',/^\d{4}-/.test(d.status||'')?'Đã đóng '+vdt(d.status):d.status],['Trễ hạn (ngày)',d.over],['Ghi chú',d.note]]))).join('');
+function thDetail(t){
+  const k=KD[t.k];const pr=t.steps_n?Math.round(t.done_steps/t.steps_n*100):0;
+  const dates=Object.entries(t.dates||{}).map(([a,b])=>[a,b?vdt(b):'—']);
+  const plans=(t.plan||[]).map(p=>({src:'thang/plan/'+p.anh+'.jpg',title:p.pl+' · '+p.sheet,mk:[p.x,p.y,0]}));
+  if(t.det)plans.push({src:'thang/'+String(t.det).padStart(3,'0')+'.jpg',title:'Bản vẽ chi tiết · trang '+t.det,mk:null});
+  return `<div class="dhead" id="det"><h3>${esc(t.k)}</h3><span class="st" style="background:${t.insp==='Done'?'#c6efce':'#ffeb9c'}">Kiểm định: ${esc(t.insp==='Done'?'Đã xong':'Dự kiến '+vdt(t.insp))}</span></div>${kdState(t)?`<div class="kdbox ${kdState(t).lv==='a'?'a':''}" role="alert">⚠ ${esc(kdState(t).tx)}</div>`:''}${kdImgs(t.k).length?`<div class="filters" style="margin:12px 0 0"><button type="button" class="btn pri" id="kdBtn">Xem giấy chứng nhận kiểm định (${kdImgs(t.k).length} trang)</button>${k&&k.han?`<span class="note" style="margin:0">Hiệu lực đến ${esc(vdt(k.han))}</span>`:''}</div><div class="panel" id="kdPan" style="margin-top:10px" hidden><h4>Giấy chứng nhận kết quả kiểm định · ${esc(t.k)}</h4><div id="vwk"></div></div>`:''}
+  <div class="panel" style="margin-top:14px"><h4>Vị trí trên mặt bằng</h4><div id="vw1"></div></div>${phPanel('th:'+t.k)}
+  <div class="cards">${card('Nhận diện',kv([['Mã thang',t.k],['Loại',t.type],['Cánh',t.side],['Khu vực',t.area],['Tầng phục vụ',(t.fl||[]).map(f=>FLN[f]||f).join(', ')],['Nhà thầu',(t.contr||[]).join(', ')]]))}
+  ${card('Thông số','',`<p style="margin:0;white-space:pre-line">${esc(t.spec)}</p>`)}
+  ${card('Tiến độ',kv([['Bước hoàn thành',t.done_steps+' / '+t.steps_n],['Công việc gần nhất',t.lastWork],['Ngày',vdt(t.lastDate)],...dates]),`<div class="bar" aria-label="Tiến độ ${pr}%"><i style="width:${pr}%"></i></div>`+stepsHtml(t))}${dfCard(t)}
+  ${k?card('Kiểm định an toàn',kv([['Số biên bản',k.so],['Số tem',k.tem],['Loại kiểm định',k.loai],['Ngày kiểm định',vdt(k.ngay)],['Đơn vị',k.dv],['Nhãn hiệu',k.nhan],['Năm SX',k.nam],['Nước SX',k.nsx],['Số chế tạo',k.sct],['Tải trọng (kg)',k.tai],['Vận tốc',k.vt],['Số điểm dừng',k.dung],['Diện tích cabin',k.dt],['Dẫn động',k.dd],['Mục đích sử dụng',k.mdsd],...(k.ts||[]),['Hạn kiểm định (hiệu lực GCN)',vdt(k.han)],['Kiểm định định kỳ',vdt(k.dk)],['Số GCN',k.gcn]]),kdImgs(t.k).length?`<p style="margin:10px 0 0"><button type="button" class="btn" data-kdopen>Xem giấy chứng nhận</button></p>`:''):''}</div>
+`}
+function vdDetail(v){
+  return `<div class="dhead" id="det"><h3>${esc(v.l)}</h3><span class="st" style="background:${GC[v.g]}">${esc(v.f)}</span></div>${phPanel('vd:'+v.id)}
+  <div class="cards">${card('Thiết bị',kv([['Vị trí đỗ',v.s],['Cổng',v.gt],['Loại tàu bay',v.t],['Kiểu giá treo',v.f],['Loại thiết bị',v.eq],['S/N',v.sn||'Chưa có trong bảng'],['Biển số bãi',v.sg+(v.sg2?' / '+v.sg2:'')],['Hai đầu dẫn',v.dual?'Có':'Không']]))}
+  ${card('Tọa độ',kv([['VN2000 X',v.X],['VN2000 Y',v.Y],['WGS84 vĩ độ',v.sa],['WGS84 kinh độ',v.sb]]))}</div>`}
+
+/* ---------- system pages ---------- */
+function bhsFind(){
+  const f=S.f,keys=[['t','Loại'],['kh','Khu vực'],['p','PLC']];
+  const rows=D.filter(d=>keys.every(([k])=>!f[k]||d[k]===f[k]));
+  const opt=(k,l)=>{const c={};D.forEach(d=>{c[d[k]]=(c[d[k]]||0)+1});return `<select data-f="${k}" aria-label="${l}"><option value="">${l}: tất cả</option>${Object.keys(c).sort((a,b)=>a.localeCompare(b,'vi',{numeric:true})).map(v=>`<option value="${esc(v)}" ${f[k]===v?'selected':''}>${esc(k==='t'?(TN[v]||v)+' ('+v+')':v)} · ${c[v]}</option>`).join('')}</select>`};
+  const sc={};rows.forEach(d=>{sc[d.st]=(sc[d.st]||0)+1});
+  return `<div class="filters">${keys.map(([k,l])=>opt(k,l)).join('')}</div>
+  <div class="panel"><p class="lead" style="margin:0 0 6px"><b style="color:var(--ink)">${rows.length.toLocaleString('vi')}</b> thiết bị phù hợp</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Loại</th><th>Khu vực</th><th>PLC</th></tr></thead><tbody>
+  ${rows.slice(0,S.lim).map(d=>`<tr data-i="${d.i}" tabindex="0"><td><b>${esc(d.k)}</b></td><td>${esc(TN[d.t]||d.t)}</td><td>${esc(d.kh)}</td><td>${esc(d.p)}</td></tr>`).join('')}</tbody></table></div>
+  ${rows.length>S.lim?`<button class="btn" id="more" type="button" style="margin-top:10px">Xem thêm (còn ${(rows.length-S.lim).toLocaleString('vi')})</button>`:''}</div>`}
+function bhsLib(){
+  const gs=[];LIB.cats.forEach(c=>{if(S.lcat&&c.id!==S.lcat)return;c.groups.forEach(g=>gs.push([c,g]))});
+  return `<div class="chips" style="margin-bottom:12px">${LIB.cats.map(c=>`<button type="button" class="chip ${S.lcat===c.id?'on':''}" data-cat="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div>
+  <div class="chips">${gs.map(([c,g])=>`<button type="button" class="chip ${S.lkey===g.key?'on':''}" data-lib="${esc(g.key)}">${esc(g.name)}<small>${esc(g.sub||'')} · ${(MBY[g.key]||[]).length} bản vẽ</small></button>`).join('')}</div>
+  <div id="libv" style="margin-top:14px">${S.lkey?'<div class="panel"><div id="vw1"></div></div>':'<p class="note">Chọn một nhóm để xem bản vẽ.</p>'}</div>`}
+function bhsOm(){
+  return `<div class="panel"><div class="sbox"><form id="omf"><input id="omq" type="search" placeholder="Tìm trong ${Object.keys(OM.docs).length} sổ tay O&M, ví dụ: belt tension, motor SEW" aria-label="Tìm trong tài liệu O&M"><button class="btn pri" type="submit">Tìm</button></form></div>
+  <div id="omres"></div><div id="omcat" style="margin-top:12px">${OM.groups.map(g=>`<details class="g"><summary>${esc(g.l)} · ${g.d.length}</summary><div class="chips" style="padding:6px 0 14px">${g.d.map(i=>omLink(i)).join('')}</div></details>`).join('')}</div>
+  <p class="note">Tệp PDF mở từ máy chủ tài liệu gốc.</p></div>`}
+async function omSearch(q){
+  const out=$('#omres'),cat=$('#omcat');q=q.trim().toLowerCase();if(q.length<2){out.innerHTML='';cat.hidden=false;return}
+  cat.hidden=true;out.innerHTML='<p class="empty">Đang tìm…</p>';
+  if(!OMT){const j=await J('data/om_text.json');OMT={};for(const k in j)OMT[k]=[j[k],j[k].map(x=>x.toLowerCase())]}
+  const toks=[...new Set(q.split(/\s+/).filter(t=>t.length>=2))];const res=[];
+  for(const id in OMT){const [raw,low]=OMT[id];let best=null;for(let p=0;p<low.length;p++){let sc=0,ok=true;for(const t of toks){const n=low[p].split(t).length-1;if(!n){ok=false;break}sc+=Math.min(n,8)}if(ok&&(!best||sc>best[0]))best=[sc,p]}if(best)res.push([best[0],id,best[1]])}
+  res.sort((a,b)=>b[0]-a[0]);
+  const snip=(txt,low)=>{let i=Math.max(0,Math.min(...toks.map(t=>{const k=low.indexOf(t);return k<0?1e9:k})));if(i>=1e9)i=0;const a=Math.max(0,i-70),b=Math.min(txt.length,i+170);let s=esc(txt.slice(a,b));toks.forEach(t=>{s=s.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')});return (a?'… ':'')+s+(b<txt.length?' …':'')};
+  out.innerHTML=res.length?`<p class="lead" style="margin:12px 0 0">${res.length} tài liệu có kết quả</p>`+res.slice(0,40).map(([sc,id,p])=>`<div class="omr"><a href="${omUrl(id,p+1)}" target="_blank" rel="noopener">${esc(OM.docs[id].t)}</a> <span class="note">· trang ${p+1}</span><p>${snip(OMT[id][0][p],OMT[id][1][p])}</p></div>`).join(''):'<p class="empty">Không tìm thấy trong tài liệu.</p>'}
+
+function thList(){
+  const f=S.f,keys=[['type','Loại'],['side','Cánh'],['flx','Tầng'],['kd','Kiểm định']];
+  const rows=TH.filter(t=>(!f.type||t.type===f.type)&&(!f.side||t.side===f.side)&&(!f.flx||(t.fl||[]).includes(f.flx))&&(!f.kd||(f.kd==='Cần chú ý'?!!kdState(t):f.kd==='Có giấy chứng nhận'?kdImgs(t.k).length>0:f.kd==='Đã xong'?t.insp==='Done':t.insp!=='Done')));
+  const vals=k=>k==='kd'?['Cần chú ý','Có giấy chứng nhận','Đã xong','Chưa kiểm định']:k==='flx'?[...new Set(TH.flatMap(t=>t.fl||[]))]:[...new Set(TH.map(t=>t[k]))];
+  const done=rows.filter(t=>t.insp==='Done').length;
+  return `<div class="filters">${keys.map(([k,l])=>`<select data-f="${k}" aria-label="${l}"><option value="">${l}: tất cả</option>${vals(k).sort().map(v=>`<option value="${esc(v)}" ${f[k]===v?'selected':''}>${esc(k==='flx'?FLN[v]||v:v)}</option>`).join('')}</select>`).join('')}</div>
+  ${kdNotice(TH)}<div class="panel"><p class="lead" style="margin:0 0 10px"><b style="color:var(--ink)">${rows.length}</b> thang · ${done} đã kiểm định xong · ${rows.filter(t=>kdImgs(t.k).length).length} thang có giấy chứng nhận (bấm "Xem GCN")</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Loại</th><th>Cánh · khu vực</th><th>Tiến độ</th><th>Kiểm định</th></tr></thead><tbody>
+  ${rows.map(t=>{const x=kdState(t);return `<tr data-i="${t.i}" tabindex="0"${x?` class="kdrow-${x.lv}"`:''}><td><b>${esc(t.k)}</b></td><td>${esc(t.type)}</td><td>${esc(t.side)} · ${esc(t.area)}</td><td>${t.done_steps}/${t.steps_n}</td><td>${t.insp==='Done'?'Đã xong':'Dự kiến '+esc(vdt(t.insp))}${x?` <span class="st kd-${x.lv}">${esc(x.sh)}</span>`:''}${kdImgs(t.k).length?` <button type="button" class="btn sm" data-gcn="${t.i}" title="Xem giấy chứng nhận kiểm định">Xem GCN</button>`:''}</td></tr>`}).join('')}</tbody></table></div></div>`}
+
+const GC={facade:'#bdd7ee',pole:'#ffeb9c',portal:'#f8cbad'};
+const GN={facade:'Gắn mặt nhà ga',pole:'Cột đứng',portal:'Cổng khung'};
+const PBST=()=>[...new Set(PB.map(b=>b.st))].map(n=>PB.find(b=>b.st===n));
+function pbbList(){const sel=S.cur&&S.cur.t==='pb'?S.cur.d:null;
+  return `${sel?'':`<div class="panel"><h4>Sơ đồ bến đỗ và cầu dẫn</h4><div id="vwpb"></div><p class="note">Bản vẽ mặt bằng sân đỗ (cùng bản vẽ với Hệ VDGS). Ký hiệu PBB n-1 / PBB n-2 nghĩa là cầu số 1 hoặc 2 của bến số n. Bấm vào một điểm trên sơ đồ, tra cứu, hoặc bấm một dòng bên dưới: cầu được chọn sẽ nhấp nháy và hiện thông tin thiết bị.</p></div>`}
+  ${pbChgBox()}<div class="panel"><p class="lead" style="margin:0 0 10px"><b style="color:var(--ink)">${PB.length}</b> cầu dẫn hành khách tại ${PBST().length} bến (mỗi bến có 2 PBB)</p>
+  <div class="filters" style="margin:0 0 10px"><button type="button" class="btn${S.pbf?'':' on'}" data-pbf="">Tất cả</button><button type="button" class="btn${S.pbf?' on':''}" data-pbf="1">Chỉ cầu thay đổi so với BOQ</button></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Mã PBB</th><th>Bến số</th><th>Loại bến</th><th>Cánh</th><th>Loại cầu</th><th>Mã hiệu</th><th>Ký hiệu FLB (nhà ga)</th><th>Đầu dẫn VDGS</th></tr></thead><tbody>
+  ${PB.map((b,i)=>S.pbf&&!(b.x2&&b.x2.doi)?'':`<tr data-pb="${i}" tabindex="0"${sel===b?' style="background:#ffe4d6"':sel&&sel.st===b.st?' style="background:#eaf2fd"':''}><td><b>${esc(b.k)}</b></td><td>${b.st}</td><td>${esc(b.t)}</td><td>${esc(b.x2?.canh||'')}</td><td>${esc(b.x2?pbLoai(b.x2):'')}</td><td>${esc(b.x2?pbMh(b.x2):'')}${b.x2?.doi?' <span class="st" style="background:#fedf89">đã thay đổi</span>':''}</td><td>FLB ${b.st}</td><td>${b.vd.map(id=>esc(VD.find(v=>v.id===id)?.l||id)).join(', ')}</td></tr>`).join('')}</tbody></table></div></div>`}
+function pbDetail(b){const vds=b.vd.map(id=>VD.find(v=>v.id===id)).filter(Boolean),pair=PB.filter(x=>x.st===b.st);
+  return `<div class="dhead" id="det"><h3>${esc(b.k)}</h3><span class="st" style="background:#d6e6fb">Bến số ${b.st} · FLB ${b.st}</span></div>
+  <div class="panel" style="margin-top:14px"><h4>Vị trí</h4><div id="vw1"></div><p class="note">Vòng sáng đánh dấu đúng cầu dẫn ${esc(b.k)} trên bản vẽ sân đỗ (bến số ${b.st}, cùng cặp với ${pair.filter(x=>x!==b).map(x=>esc(x.k)).join(', ')}), và ký hiệu FLB ${b.st} trên bản vẽ tầng 2 nhà ga.</p></div>${pb3d(b)}${phPanel('pb:'+b.k)}
+  ${b.x2?`<div class="panel" style="margin-top:14px"><h4>Thông tin thiết bị (danh mục PBB)</h4><div class="cards" style="margin-top:0">${card('Chung',kv([['Mã trong danh mục',b.x2.ma],['Tầng',b.x2.tang],['Khu vực',b.x2.kv],['Cánh',b.x2.canh],['Nhãn hiệu',b.x2.nh],['Loại cầu (BOQ)',b.x2.loai],...(pbLoai(b.x2)!==b.x2.loai?[['Loại cầu sau thay đổi',pbLoai(b.x2)]]:[]),['Mã hiệu (BOQ)',b.x2.mh],...(pbMh(b.x2)!==b.x2.mh?[['Mã hiệu sau thay đổi',pbMh(b.x2)]]:[]),['Kéo dài tối đa (BOQ)',b.x2.ko],['Thu ngắn tối đa (BOQ)',b.x2.tn]]))}${card('Thông số kỹ thuật theo BOQ',`<ul style="margin:0;padding-left:18px">${b.x2.spec.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`)}${card('Thay đổi thông số kỹ thuật',`<div style="white-space:pre-line${b.x2.doi?';color:#912018;font-weight:500':''}">${esc(b.x2.chg.replace(/^-\s*/,''))}</div>`)}</div></div>`:''}
+  <div class="cards">${card('Nhận diện',kv([['Mã',b.k],['Bến số',String(b.st)+' · '+b.t],['Cầu dẫn cùng vị trí',pair.filter(x=>x!==b).map(x=>x.k).join(', ')],['Ký hiệu phía nhà ga','FLB '+b.st]]))}
+  ${card('Liên kết',kv([['Đầu dẫn VDGS',vds.map(v=>v.l).join(', ')||'Chưa có']]),`<p style="margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap">${vds.map(v=>`<button type="button" class="btn" data-vdgo="${esc(v.id)}">Xem ${esc(v.l)}</button>`).join('')}</p>`)}</div>`}
+function aseTabs(){return `<div class="tabs" role="tablist">${[['pbb','Hệ PBB','Bản đồ, tra cứu, mô hình 3D'],['vdgs','Hệ VDGS','Đầu dẫn đỗ tàu bay · bản đồ, 3D, tài liệu']].map(([t,a,b])=>`<button type="button" role="tab" data-atab="${t}" aria-selected="${(S.atab||'pbb')===t}">${a}<small>${b}</small></button>`).join('')}</div>`}
+function aseView(){
+  return `<div class="filters" style="margin:0 0 8px"><button type="button" class="btn" id="aseFs">Mở toàn màn hình</button><span class="note" style="margin:0">Bản đồ VDGS và mô hình 3D. Cần mạng để tải thư viện 3D.</span></div>
+  <iframe id="aseFrame" class="asef" src="ase/vdgs.html" title="Bản đồ VDGS và mô hình 3D" allow="fullscreen" allowfullscreen></iframe>`}
+function aseSync(v){const f=$('#aseFrame');if(!f||!v)return;const go=()=>{try{const d=f.contentDocument,q=d&&d.getElementById('q');if(!q)return false;q.value=v.l;q.dispatchEvent(new Event('input',{bubbles:true}));d.getElementById('go').click();return true}catch(e){return true}};if(!go())f.addEventListener('load',()=>setTimeout(go,300),{once:true})}
+function aseViewOld(){
+  const W=2120,H=1100,sel=S.cur&&S.cur.t==='vd'?S.cur.d.id:'';
+  return `<div class="legend">${Object.keys(GC).map(g=>`<span><i style="background:${GC[g]};border:1px solid #0003"></i>${GN[g]} · ${VD.filter(v=>v.g===g).length}</span>`).join('')}</div>
+  <div class="panel"><svg class="apron" viewBox="60 180 ${W} ${H-280}" role="img" aria-label="Sơ đồ vị trí ${VD.length} đầu dẫn đỗ VDGS">
+  ${VD.map(v=>`<g data-vd="${esc(v.id)}" tabindex="0" role="button" aria-label="${esc(v.l)}"><circle cx="${v.x}" cy="${v.y}" r="${v.id===sel?26:18}" fill="${GC[v.g]}" stroke="${v.id===sel?'#1a73e8':'#0006'}" stroke-width="${v.id===sel?7:2}"/><text x="${v.x}" y="${v.y-28}" text-anchor="middle" font-size="21" font-weight="700" fill="currentColor">${esc(v.id)}</text></g>`).join('')}
+  </svg><p class="note">Sơ đồ vẽ theo tọa độ vị trí trên bản vẽ mặt bằng sân đỗ. Bấm một điểm để xem chi tiết.</p></div>`}
+
+function home(){
+  return `<h2>Chọn hệ thống</h2><p class="lead">${D.length.toLocaleString('vi')} thiết bị BHS, ${EL.length} thiết bị điện, ${TH.length} thang, ${VD.length} vị trí VDGS, ${MAPS.length} bản vẽ.</p>
+  <div class="tiles">
+  <a class="tile" href="#bhs"><h3>Hệ thống BHS</h3><p>Hệ thống xử lý hành lý</p><p>Băng tải ICS · Tủ điện · Bản vẽ · O&amp;M</p><div class="n">${D.length.toLocaleString('vi')} <small>thiết bị</small></div></a>
+  <a class="tile" href="#thang"><h3>Hệ thống thang</h3><p>Thang máy · Thang cuốn · Thang bộ hành</p><p>Vị trí, tiến độ và kiểm định</p><div class="n">${TH.length} <small>thiết bị</small></div>${(()=>{const n=TH.filter(kdState).length;return n?`<p style="margin:8px 0 0"><span class="st kd-r">⚠ ${n} thang cần chú ý kiểm định</span></p>`:''})()}</a>
+  <a class="tile" href="#ase"><h3>Hệ thống ASE</h3><p>Thiết bị phục vụ tại vị trí đỗ</p><div class="n">${PBST().length} <small>vị trí bãi đỗ</small></div></a>
+  <a class="tile" href="#hvac"><h3>Hệ thống HVAC</h3><p>Điều hòa thông gió và điều khiển không khí</p><p>AHU · FCU · Quạt · Bản vẽ cơ khí</p><div class="n">${HV.length.toLocaleString('vi')} <small>thiết bị</small></div></a>
+  <a class="tile" href="#mahieu"><h3>Mã hiệu phục vụ trong nhà ga</h3><p>Vị trí các Gate theo tầng</p><p>Tầng trệt · Tầng 1 · Tầng 2</p><div class="n">${GT.length} <small>gate</small></div></a>
+  </div>`}
+
+const TT={bhs:['Hệ thống BHS','Hệ thống xử lý hành lý: băng tải ICS, tủ điện, thiết bị điện và bản vẽ mặt bằng bố trí.'],thang:['Hệ thống thang','Thang máy, thang cuốn và thang bộ hành: vị trí trên mặt bằng, thông số, tiến độ và kiểm định.'],ase:['Hệ thống ASE','Hệ VDGS (đầu dẫn đỗ tàu bay: bản đồ, mô hình 3D, bản vẽ, S/N, tọa độ) và Hệ PBB (cầu dẫn hành khách: 2 cầu tại mỗi vị trí đỗ, vị trí trên sân đỗ và VDGS liên quan).'],hvac:['Hệ thống HVAC','Điều hòa thông gió: AHU, FCU và quạt, với vị trí trên bản vẽ mặt bằng và sơ đồ nguyên lý cơ khí.'],mahieu:['Mã hiệu phục vụ trong nhà ga','Vị trí các Gate được phân bổ tại các tầng, theo bản vẽ mặt bằng đồ họa và bảng hiệu (LTIA_PTB_I_SI). Chọn một gate để xem vị trí sáng trên bản vẽ.']};
+function render(){
+  const k=location.hash.slice(1),app=$('#app');$('#hero').hidden=!!TT[k];
+  if(!TT[k]){S.cur=null;app.innerHTML=home();paintHero();return}
+  let body='',cur=S.cur;
+  if(k==='bhs'){body=`<div class="tabs" role="tablist">${[['find','Tìm thiết bị','Băng tải · Tủ điện · Thiết bị điện'],['lib','Thư viện bản vẽ','Theo khu vực · tủ · RFA'],['om','Tài liệu O&M','Tìm trong sổ tay vận hành, bảo trì']].map(([t,a,b])=>`<button type="button" role="tab" data-tab="${t}" aria-selected="${S.tab===t}">${a}<small>${b}</small></button>`).join('')}</div>`;
+    if(S.tab==='find')body+=(cur?(cur.t==='dev'?devDetail(cur.d):elDetail(cur.d))+'<h4 style="margin-top:28px">Danh sách thiết bị</h4>':'')+bhsFind();
+    else body+=S.tab==='lib'?bhsLib():bhsOm()}
+  else if(k==='thang')body=(cur&&cur.t==='th'?thDetail(cur.d)+'<h4 style="margin-top:28px">Danh sách thang</h4>':'')+thList();
+  else if(k==='hvac')body=(cur&&cur.t==='hv'?hvDetail(cur.d)+'<h4 style="margin-top:28px">Danh sách thiết bị HVAC</h4>':'')+hvList();
+  else if(k==='mahieu')body=(cur&&cur.t==='gt'?gtDetail(cur.d)+'<h4 style="margin-top:28px">Danh sách gate</h4>':'')+gtList();
+  else if(k==='ase')body=aseTabs()+((S.atab||'pbb')==='pbb'?pbbApp():aseView()+(cur&&cur.t==='vd'?vdDetail(cur.d):''));
+  app.innerHTML=`<a class="back" href="#"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h4.5v-5.5h4v5.5h4.5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Tất cả hệ thống</span></a><div class="shead" id="banner" data-k="hero:${k}"><div class="bgslot"></div><h2>${TT[k][0]}</h2><p class="lead" style="margin:0">${TT[k][1]}</p><div class="acts"></div></div>
+  ${1?`<div class="sbox" id="sSearch"><form><input type="search" placeholder="${k==='bhs'?'Mã băng tải hoặc tên tủ, thiết bị điện (TB 1430.1.3, CCC_005)':k==='thang'?'Mã thang, ví dụ EL-12, ESC-3, MW-5':k==='mahieu'?'Số gate, ví dụ Gate 27, 35':k==='hvac'?'Mã AHU, FCU hoặc quạt, ví dụ AHU-201, FCU-111-COR-25, EAF-PIT-C-14':'VDGS, PBB, S/N hoặc gate, ví dụ VDGS 12, PBB 5'}" autocomplete="off" aria-label="Tìm trong hệ thống"><button class="btn pri" type="submit">Tìm</button></form><div class="sugg" hidden></div></div>`:''}${body}`;
+  if($('#sSearch'))bindSearch($('#sSearch'),k);
+  paintPhotos();paintHero();
+  app.querySelectorAll('[data-pb3fs]').forEach(b=>b.onclick=()=>{const f=b.closest('.panel,#app,main,body').querySelector('.pb3f')||$('.pb3f');(f&&f.requestFullscreen?f.requestFullscreen():Promise.reject()).catch(()=>{})});
+  if($('#aseFs'))$('#aseFs').onclick=()=>{const f=$('#aseFrame');(f.requestFullscreen?f.requestFullscreen():Promise.reject()).catch(()=>{})};
+  if(k==='ase'&&cur&&cur.t==='vd'&&(S.atab||'pbb')==='vdgs')aseSync(cur.d);
+  app.querySelectorAll('[data-atab]').forEach(b=>b.onclick=()=>{S.atab=b.dataset.atab;S.cur=null;render()});
+  app.querySelectorAll('[data-pbx]').forEach(e=>e.onclick=()=>pbPick(+e.dataset.pbx));
+  app.querySelectorAll('[data-pbf]').forEach(e=>e.onclick=()=>{S.pbf=e.dataset.pbf;render()});
+  app.querySelectorAll('tr[data-pb]').forEach(r=>{const go=()=>{openPb(PB[+r.dataset.pb]);setTimeout(()=>$('#det')?.scrollIntoView({behavior:'smooth'}),30)};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()}});
+  app.querySelectorAll('[data-vdgo]').forEach(b=>b.onclick=()=>openVd(VD.find(v=>v.id===b.dataset.vdgo)));
+  app.querySelectorAll('[data-gtgo]').forEach(b=>b.onclick=()=>{const g=GT.find(x=>x.k===b.dataset.gtgo);if(g)openGt(g)});
+  // bindings
+  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;if(S.tab!=='find')S.cur=null;render()});
+  app.querySelectorAll('select[data-f]').forEach(s=>s.onchange=()=>{S.f[s.dataset.f]=s.value;S.lim=150;render()});
+  app.querySelectorAll('tr[data-i]').forEach(r=>{const go=()=>{const i=+r.dataset.i;k==='bhs'?openDev(D[i]):k==='mahieu'?openGt(GT[i]):k==='hvac'?openHv(HV[i]):openTh(TH[i]);setTimeout(()=>$('#det')?.scrollIntoView({behavior:'smooth'}),30)};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()}});
+  app.querySelectorAll('[data-gcn]').forEach(b=>b.onclick=e=>{e.stopPropagation();S.kdOpen=1;openTh(TH[+b.dataset.gcn])});
+  app.querySelectorAll('[data-th]').forEach(r=>{const go=()=>{openTh(TH[+r.dataset.th]);setTimeout(()=>$('#det')?.scrollIntoView({behavior:'smooth'}),30)};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()}});
+  if($('#more'))$('#more').onclick=()=>{S.lim+=300;render()};
+  app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{S.lcat=S.lcat===b.dataset.cat?'':b.dataset.cat;render()});
+  app.querySelectorAll('[data-lib]').forEach(b=>b.onclick=()=>{S.tab='lib';S.lkey=b.dataset.lib;S.lstart=b.dataset.s;S.cur=null;render();setTimeout(()=>$('#libv')?.scrollIntoView({behavior:'smooth'}),30)});
+  app.querySelectorAll('[data-vd]').forEach(g=>{const go=()=>{openVd(VD.find(v=>v.id===g.dataset.vd));setTimeout(()=>$('#det')?.scrollIntoView({behavior:'smooth'}),30)};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter')go()}});
+  if($('#omf')){let tm;$('#omq').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>omSearch($('#omq').value),300)};$('#omf').onsubmit=e=>{e.preventDefault();omSearch($('#omq').value)}}
+  // viewers
+  {const vp=$('#vwpb');if(vp){const sel=S.cur&&S.cur.t==='pb'?S.cur.d:null;viewer(vp,[{src:'ase/apron.jpg',title:'Sân đỗ · '+PB.length+' cầu dẫn PBB · bấm vào điểm để chọn',pts:pbPts(sel),onPt:pbPick,...(sel?{mk:[sel.x,sel.y,0]}:{})}],0)}}
+  const vb=$('#vw1');if(vb){
+    if(k==='bhs'&&S.tab==='lib'&&S.lkey){const ids=MBY[S.lkey]||[];let st=ids.indexOf(+S.lstart);viewer(vb,ids.map(id=>({src:mapSrc(id),title:MI[id].title})),st<0?0:st)}
+    else if(cur&&cur.t==='dev'){const [l,st]=bhsMaps(cur.d.p,POS[cur.d.k]);viewer(vb,l,st)}
+    else if(cur&&cur.t==='el'){const am=/^(\d{4})\./.exec(cur.d.plc||'');const [l,st]=bhsMaps(am[1],null,cur.d.plc);viewer(vb,l,st)}
+    else if(cur&&cur.t==='hv'){viewer(vb,cur.d.p.map(([pk,pts])=>({src:hvSrc(pk),title:hvTitle(pk),mk:[pts[0][0],pts[0][1],0],hits:pts.slice(1)})),0)}
+    else if(cur&&cur.t==='pb'){const b=cur.d;viewer(vb,[{src:'ase/apron.jpg',title:'Sân đỗ · '+b.k,mk:[b.x,b.y,0],pts:pbPts(b),onPt:pbPick},{src:'gate/2f.jpg',title:'Tầng 2 (2F) · FLB '+b.st,mk:[b.fx,b.fy,0]}],0)}
+    else if(cur&&cur.t==='gt'){const g=cur.d;viewer(vb,GFL.map(f=>({src:'gate/'+f[0]+'.jpg',title:f[1]+' · '+f[2],...(f[0]===g.anh?{mk:[g.x,g.y,0]}:{})})),GFL.findIndex(f=>f[0]===g.anh))}
+    else if(k==='mahieu'){const fl=S.f.fl;const l=GFL.map(f=>({src:'gate/'+f[0]+'.jpg',title:f[1]+' · '+f[2]}));viewer(vb,l,Math.max(0,GFL.findIndex(f=>f[3]===fl)))}
+    else if(cur&&cur.t==='th'){const t=cur.d,l=(t.plan||[]).map(p=>({src:'thang/plan/'+p.anh+'.jpg',title:p.pl+' · '+p.sheet,mk:[p.x,p.y,0]}));if(t.det)l.push({src:'thang/'+String(t.det).padStart(3,'0')+'.jpg',title:'Bản vẽ chi tiết · trang '+t.det});viewer(vb,l,0);const kb=$('#kdBtn'),kp=$('#kdPan');if(kb&&kp){const op=()=>{if(kp.hidden){kp.hidden=false;if(!kp.dataset.v){kp.dataset.v=1;viewer($('#vwk'),kdImgs(t.k).map((u,i)=>({src:u,title:'Giấy chứng nhận '+t.k+' · trang '+(i+1),mk:null})),0)}kb.textContent='Ẩn giấy chứng nhận';kp.scrollIntoView({behavior:'smooth',block:'start'})}else{kp.hidden=true;kb.textContent='Xem giấy chứng nhận kiểm định ('+kdImgs(t.k).length+' trang)'}};kb.onclick=op;if(S.kdOpen){S.kdOpen=0;setTimeout(op,80)}app.querySelectorAll('[data-kdopen]').forEach(b=>b.onclick=()=>{if(kp.hidden)op();else kp.scrollIntoView({behavior:'smooth'})})}}
+  }
+}
+
+
+/* ---------- photos (assets + db) ---------- */
+let AS=null,DB=null,PH={},wq=Promise.resolve();
+const pkey=k=>String(k).replace(/[^A-Za-z0-9]/g,c=>'_'+c.charCodeAt(0).toString(16));
+const blobUrl=id=>'/_blob/'+encodeURIComponent(id);
+function phPanel(k){return `<div class="panel" style="margin-top:14px"><h4>Ảnh thực tế</h4><div class="ph" data-k="${esc(k)}"><p class="note">Đang tải ảnh…</p></div></div>`}
+const imgsOf=k=>((PH[pkey(k)]||{}).imgs||[]);
+function saveImgs(k,imgs){wq=wq.then(()=>DB.doc('photos/'+pkey(k)).set({k,imgs,t:Date.now()})).catch(e=>{console.log(e);alertMsg('Không lưu được: '+(e&&e.message||e))});return wq}
+function alertMsg(m){document.querySelectorAll('.busy').forEach(b=>b.textContent=m)}
+async function shrink(f){
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type))return f;
+  try{const bm=await createImageBitmap(f);const r=Math.min(1,2000/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*r);c.height=Math.round(bm.height*r);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(b=>ok(b||f),'image/jpeg',.85))}catch(e){return f}}
+async function addFiles(k,files,single){
+  if(!AS||!DB)return;const list=[...files].filter(f=>/^image\//.test(f.type));if(!list.length)return;
+  alertMsg('Đang tải lên '+list.length+' ảnh…');
+  const done=[];
+  for(const f of list){try{const r=await AS.upload(await shrink(f));done.push({id:r.id,n:f.name,t:Date.now()})}catch(e){alertMsg('Lỗi tải ảnh: '+(e&&e.message||e));return}}
+  const old=imgsOf(k);
+  if(single){for(const o of old){try{await AS.delete(o.id)}catch(e){}}await saveImgs(k,done.slice(-1))}
+  else await saveImgs(k,old.concat(done));
+  alertMsg('');
+}
+async function delImg(k,id){if(!AS||!DB)return;await saveImgs(k,imgsOf(k).filter(x=>x.id!==id));try{await AS.delete(id)}catch(e){}}
+function paintPhotos(){
+  document.querySelectorAll('.ph').forEach(el=>{const k=el.dataset.k,imgs=imgsOf(k);
+    const can=AS&&DB;
+    el.innerHTML=(imgs.length?`<div class="phg">${imgs.map(x=>`<figure><img src="${blobUrl(x.id)}" alt="${esc(x.n||'Ảnh '+k)}" loading="lazy" data-full="${blobUrl(x.id)}">${can?`<button type="button" class="del" data-del="${esc(x.id)}">Xóa</button>`:''}</figure>`).join('')}</div>`:`<p class="note" style="margin:0 0 8px">Chưa có ảnh cho thiết bị này.</p>`)+
+      (can?`<div class="filters"><label class="btn pri upl">Thêm ảnh<input type="file" accept="image/*" multiple></label><span class="busy"></span></div>`:(DB?'':'<p class="note">Đăng nhập Claude để xem ảnh đã tải lên.</p>'));
+    const inp=el.querySelector('input[type=file]');if(inp)inp.onchange=()=>addFiles(k,inp.files);
+    el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.c){delImg(k,b.dataset.del)}else{b.dataset.c=1;b.textContent='Bấm lần nữa để xóa'}});
+  });
+}
+function heroActs(k,has){return AS&&DB?`<label class="btn sm upl">${has?'Đổi ảnh nền':'Thêm ảnh nền'}<input type="file" accept="image/*" data-hk="${esc(k)}"></label>${has?`<button type="button" class="btn sm" data-hdel="${esc(k)}">Bỏ ảnh</button>`:''}<span class="busy" style="color:#c9d8ec"></span>`:''}
+function bindHero(root){root.querySelectorAll('[data-hk]').forEach(i=>i.onchange=()=>addFiles(i.dataset.hk,i.files,true));root.querySelectorAll('[data-hdel]').forEach(b=>b.onclick=()=>{if(b.dataset.c){const o=imgsOf(b.dataset.hdel);saveImgs(b.dataset.hdel,[]).then(()=>o.forEach(x=>AS.delete(x.id).catch(()=>{})))}else{b.dataset.c=1;b.textContent='Bấm lần nữa để bỏ'}})}
+function paintHero(){
+  const hero=$('#hero');if(hero){const im=imgsOf('hero:home')[0];hero.classList.add('hasbg');$('#heroBg').innerHTML=`<img class="bgimg" src="${im?blobUrl(im.id):'img/hero.jpg'}" alt=""><div class="bgfade"></div>`;$('#heroActs').innerHTML=heroActs('hero:home',!!im);bindHero($('#heroActs'))}
+  const bn=$('#banner');if(bn){const k=bn.dataset.k,im=imgsOf(k)[0];bn.classList.add('hasbg');bn.querySelector('.bgslot').outerHTML=`<div class="bgslot"><img class="bgimg" src="${im?blobUrl(im.id):'img/hero.jpg'}" alt=""><div class="bgfade"></div></div>`;const a=bn.querySelector('.acts');a.innerHTML=heroActs(k,!!im);bindHero(a)}
+}
+document.addEventListener('click',e=>{const i=e.target.closest('img[data-full]');if(i){$('#lb img').src=i.dataset.full;$('#lb').showModal()}});
+$('#lbClose').onclick=()=>$('#lb').close();
+(async()=>{if(!(window.claude&&claude.use))return;
+  try{[AS,DB]=await Promise.all([claude.use('assets'),claude.use('db')])}catch(e){}
+  if(DB){try{DB.collection('photos').onSnapshot(q=>{const n={};q.docs.forEach(d=>{const v=d.data();if(v&&v.k)n[pkey(v.k)]=v});PH=n;paintPhotos();paintHero()},e=>console.log(e))}catch(e){console.log(e)}}
+  paintPhotos();paintHero()})();
+
+addEventListener('hashchange',()=>{if(!S.skipReset){S.cur=null;S.tab='find'}S.skipReset=false;S.f={};S.lim=150;render();scrollTo(0,0);if(S.cur)setTimeout(()=>$('#det')?.scrollIntoView(),60)});
+const _r=render;
+$('#mods').innerHTML=[['Sơ đồ tổ chức','Nhân sự, ca trực'],['Báo cáo ngày','Sự cố, xử lý'],['Bảo trì','Kế hoạch định kỳ'],['Lịch trực','Phân ca'],['Vật tư, kho','Danh mục, tồn kho'],['Hồ sơ bản vẽ','Hoàn công, sửa đổi']].map(([a,b])=>`<div><b>${a}</b><small>${b}</small></div>`).join('');
+$('#mgBtn').onclick=()=>$('#mg').showModal();$('#mgClose').onclick=()=>$('#mg').close();
+
+(async()=>{try{
+  [D,EL,MAPS,POS,LIB,PP,TH,TM,KD,OM,VD]=await Promise.all(['devices','electrical','maps','positions','library','plcpos','thang','thang_maps','kiemdinh','om','vdgs'].map(f=>J('data/'+f+'.json')));MPK=await J('data/mab.json').catch(()=>({}));KDI=await J('data/kdimg.json').catch(()=>({}));PB=await J('data/pbb.json').catch(()=>[]);PB.forEach((b,i)=>b.i=i);GT=await J('data/gates.json').catch(()=>[]);GT.forEach((g,i)=>g.i=i);{const h=await J('data/hvac.json').catch(()=>({rows:[],pages:{}}));HV=h.rows;HVP=h.pages;HV.forEach((r,i)=>r.i=i);HVI=await J('data/hvimg.json').catch(()=>({}))}
+  D.forEach((d,i)=>{d.i=i;d.n=nz(d.k)});EL.forEach(e=>e.kk=nz(e.n));TH.forEach((t,i)=>t.i=i);
+  VD=Object.entries(VD).map(([id,v])=>({id,...v}));
+  MAPS.forEach(m=>{MI[m.id]=m;[].concat(m.plc).forEach(p=>(MBY[p]=MBY[p]||[]).push(m.id))});
+  bindSearch($('#gSearch'));render();
+}catch(e){$('#app').innerHTML='<p class="empty">Không tải được dữ liệu: '+esc(e.message)+'</p>'}})();
+}
+</script>
+<div id="pwaOff" hidden style="position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9999;font:500 12px/1.2 Montserrat,system-ui,sans-serif">
+<button type="button" id="pwaOffBtn" style="border:1px solid #dbe5f0;background:#fff;color:#21649f;border-radius:999px;padding:7px 12px;box-shadow:0 2px 8px rgba(15,30,51,.15);cursor:pointer">⬇ Tải bản vẽ để dùng offline</button>
+<button type="button" id="pwaOffX" aria-label="Ẩn" style="border:0;background:none;color:#506179;padding:6px;cursor:pointer">✕</button></div>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').then(()=>{
+    const box=document.getElementById('pwaOff'),btn=document.getElementById('pwaOffBtn');
+    if(localStorage.getItem('pwaOffDone')||localStorage.getItem('pwaOffHide'))return;
+    box.hidden=false;
+    document.getElementById('pwaOffX').onclick=()=>{box.hidden=true;localStorage.setItem('pwaOffHide','1')};
+    btn.onclick=async()=>{
+      btn.disabled=true;btn.textContent='Đang tải…';
+      const reg=await navigator.serviceWorker.ready;
+      navigator.serviceWorker.addEventListener('message',e=>{
+        const d=e.data;if(!d||d.type!=='cache-progress')return;
+        btn.textContent='Đang tải '+d.done+'/'+d.total;
+        if(d.done===d.total){btn.textContent=d.fail?('Xong, lỗi '+d.fail+' file. Bấm để thử lại'):'Đã lưu toàn bộ, dùng được offline';
+          if(d.fail)btn.disabled=false;else{localStorage.setItem('pwaOffDone','1');setTimeout(()=>box.hidden=true,4000)}}
+      });
+      reg.active.postMessage({type:'cache-all'});
+    };
+  }).catch(()=>{});
+}
+</script>
+</body>
+</html>
