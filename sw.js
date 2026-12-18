@@ -1,6 +1,6 @@
 /* Service worker: chạy offline cho "Tra cứu thiết bị nhà ga Long Thành".
    Đổi VERSION mỗi khi cập nhật nội dung để điện thoại tải bản mới. */
-const VERSION = 'v1-2026-12-18';
+const VERSION = 'v2-2026-12-18';
 const SHELL = 'shell-' + VERSION;   // trang + dữ liệu, tải sẵn khi cài
 const MEDIA = 'media-v1';           // bản vẽ, ảnh: lưu dần khi xem (giữ qua các bản)
 
