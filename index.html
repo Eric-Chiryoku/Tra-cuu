@@ -212,7 +212,7 @@ html.sp2ok #app:has(.tiles) h2{color:#fff}
 html.sp2ok #app:has(.tiles) .lead{display:none}
 #app:has(.tiles) h2{font-size:clamp(30px,4.2vw,46px)!important;font-weight:700!important;letter-spacing:.01em;margin:6px 0 22px!important;background:linear-gradient(90deg,#ffffff 0%,#cfe0ff 45%,#9fdcff 75%,#d8b8ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 2px 14px rgba(120,150,255,.45))}
 #app:has(.tiles) h2::after{content:"";display:block;width:90px;height:3px;border-radius:2px;margin-top:10px;background:linear-gradient(90deg,#4fd1c5,#8b7bff)}
-html.sp2ok #app .tile{background:radial-gradient(120% 90% at 0% 0%,rgba(120,150,255,.28),transparent 55%),linear-gradient(135deg,rgba(38,70,180,.82),rgba(26,42,128,.82) 55%,rgba(72,46,156,.78));border:1px solid rgba(150,170,255,.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 8px 30px #0006}
+html.sp2ok #app .tile{background:radial-gradient(120% 90% at 0% 0%,rgba(120,150,255,.22),transparent 55%),linear-gradient(135deg,rgba(38,70,180,.58),rgba(26,42,128,.55) 55%,rgba(72,46,156,.52));border:1px solid rgba(150,170,255,.32);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 8px 30px #0006}
 html.sp2ok #app .tile{transition:transform .25s ease,box-shadow .3s ease,border-color .3s ease}
 html.sp2ok #app .tile:hover,html.sp2ok #app .tile:focus-visible{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(190,120,255,.55),rgba(140,90,255,.18) 45%,transparent 70%),radial-gradient(120% 90% at 0% 0%,rgba(140,170,255,.3),transparent 55%),linear-gradient(135deg,rgba(46,70,190,.9),rgba(34,40,140,.9) 55%,rgba(96,52,190,.9));border-color:rgba(205,170,255,.75);transform:translateY(-4px);box-shadow:0 10px 34px #0007,0 0 22px rgba(160,100,255,.55),0 0 60px rgba(120,80,255,.35),inset 0 0 18px rgba(200,160,255,.25)}
 html.sp2ok body:has(#app .tiles) footer{border-top-color:#ffffff1f;color:#aab4cc}
@@ -296,12 +296,13 @@ col+=pal(fb(wq*.7+1.)*1.6-.3)*vein*.2+pal(wv*1.4-.2)*fil*.08+vec3(.02,.025,.07)*
 for(int k=0;k<5;k++){float fk=float(k);vec2 gc=vec2(h(vec2(fk,3.))*2.4-1.2,h(vec2(fk,9.))*1.6-.8);float ga=h(vec2(fk,1.))*3.14;vec2 gd=uv-gc;gd=mat2(cos(ga),sin(ga),-sin(ga),cos(ga))*gd;gd.y*=2.6+2.*h(vec2(fk,5.));float gl=exp(-dot(gd,gd)*900.)*.9+exp(-dot(gd,gd)*160.)*.25;col+=mix(vec3(.75,.6,1.),vec3(.6,.75,1.),h(vec2(fk,7.)))*gl*.55;}
 col+=stars(uv,90.,.86)+stars(uv,190.,.9)*.7+stars(uv,40.,.965)*1.4;
 col+=stars(uv,320.,.75)*band*.8;
-float pr=S>-.5?.27:.34;vec2 pc=vec2(.5*R.x/m-.18,-.02);if(R.x<R.y*1.1){pc=vec2(.5*R.x/m-.18,-.5*R.y/m+.08);pr=.27;if(S>-.5)pc.y=(.5*R.y-560.)/m;}if(S>-.5)pc.y+=S/m;
+for(int k=0;k<2;k++){float fk=float(k);float pe=9.+fk*6.;float tt=T+fk*4.3;float id=floor(tt/pe);float t=mod(tt,pe);if(t<1.3){float W=.5*R.x/m,H=.5*R.y/m;float sg=h(vec2(id,fk+3.))<.5?-1.:1.;vec2 dr=normalize(vec2(sg,-.42-.3*h(vec2(id,fk+5.))));vec2 st=vec2((h(vec2(id,fk+11.))*1.2-.6)*W-sg*.25,(.25+.7*h(vec2(id,fk+17.)))*H);vec2 hd=st+dr*t*1.05;vec2 q=uv0-hd;float a=dot(q,-dr);float pp=dot(q,vec2(-dr.y,dr.x));float ln=.32;float fd=sin(3.1416*t/1.3);float tr=step(0.,a)*smoothstep(ln,0.,a)*exp(-pp*pp*5e4);col+=vec3(.85,.9,1.)*(tr*.9+exp(-dot(q,q)*4e3)*.8)*fd;}}
+float pr=S>-.5?.27:.34;vec2 pc=vec2(.5*R.x/m-.18,-.02);if(R.x<R.y*1.1){pc=vec2(.5*R.x/m-.2,-.5*R.y/m+.08);pr=.36;if(S>-.5)pc.y=(.5*R.y-290.)/m;}if(S>-.5)pc.y+=S/m;
 vec2 pd=(uv0-pc)/pr;float r2=dot(pd,pd);
 if(P<.5)r2=9.;
 float rr=sqrt(r2);vec3 L=normalize(vec3(-.7,.35,.62));
 if(r2<1.){float z=sqrt(1.-r2);vec3 N=vec3(pd,z);float tl=.35;vec3 Nt=vec3(N.x,N.y*cos(tl)-N.z*sin(tl),N.y*sin(tl)+N.z*cos(tl));
-float lat=asin(clamp(Nt.y,-1.,1.));float lon=atan(Nt.x,Nt.z)+1.55+T*.02;vec2 sph=vec2(cos(lat)*cos(lon),cos(lat)*sin(lon))*1.6+vec2(sin(lat)*1.3,0.);vec2 s2=vec2(lon*1.2,lat*2.2);
+float lat=asin(clamp(Nt.y,-1.,1.));float lon=atan(Nt.x,Nt.z)+1.55+T*(R.x<R.y*1.1?.14:.05);vec2 sph=vec2(cos(lat)*cos(lon),cos(lat)*sin(lon))*1.6+vec2(sin(lat)*1.3,0.);vec2 s2=vec2(lon*1.2,lat*2.2);
 vec3 ec=texture2D(E,vec2(fract(lon/6.2832+.5),.5-lat/3.1416)).rgb;float land=dot(ec,vec3(.3,.5,.2))-.13;ec*=.8+.35*pow(z,.6);
 float cld=smoothstep(.57,.82,fb(vec2(lon*2.-T*.012,lat*4.)*1.3+fb(sph*3.+T*.01)));ec=mix(ec,vec3(.96),cld*.85);
 float dif=max(dot(N,L),0.);float lit=smoothstep(-.1,.25,dot(N,L));
