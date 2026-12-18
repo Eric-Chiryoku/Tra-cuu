@@ -266,6 +266,7 @@ html.sp2ok .asef{border-color:var(--line);border-radius:12px}
 html.sp2ok .pb3f{background:transparent!important;color-scheme:dark}
 html.sp2ok .pb3f:fullscreen{background:#05060a!important}
 html.sp2ok footer{border-top-color:#ffffff1f!important;color:#aab4cc!important}html.sp2ok footer .credit{color:#ffd27a!important}
+@supports (-webkit-touch-callout:none){#app:has(.tiles) h2,html.sp2ok #app .shead h2{background:none!important;filter:none!important;color:#eaf0ff!important;-webkit-text-fill-color:#eaf0ff;text-shadow:0 0 18px rgba(130,160,255,.55)}}
 </style>
 <script>
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('#app .tile');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
