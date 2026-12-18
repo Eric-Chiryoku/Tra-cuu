@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<script>(function(){var w=window;while(w.parent&&w.parent!==w){w=w.parent;try{var c=w.document.documentElement.classList;if(c.contains("sp2ok")||c.contains("sp")){document.documentElement.classList.add("sp");break}}catch(e){break}}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mô hình 3D cầu dẫn hành khách</title>
 <meta name="claude:search" content="Mô hình 3D tương tác của cầu dẫn hành khách (passenger boarding bridge) loại 3 đoạn ống, dựng theo từng Fig trong danh mục linh kiện Section 05: rotunda, ống hành lang, cột dẫn động, cabin, auto leveler, cầu thang dịch vụ, tủ điện, đèn. Chọn từng thành phần để cô lập, tách rời, xem bản vẽ gốc và danh mục linh kiện; kéo thanh trượt để thay đổi độ vươn, chiều cao và góc quay.">
@@ -73,6 +74,22 @@ dialog::backdrop{background:#000a}
 @media(max-width:700px){#hud{left:4px;bottom:4px;padding:4px 6px}#hud .btns button{min-height:28px;padding:0 7px;font-size:11.5px}
  #view{height:68vh}}
 @media(min-width:1101px){body{display:flex;flex-direction:column;height:100vh}.app{flex:1 1 auto;height:auto;min-height:0}}
+</style>
+<style id="spcss">
+:root.sp{color-scheme:dark;--bg:transparent;--panel:rgba(16,20,52,.42);--ink:#e6eaff;--mute:#a9b2d6;--line:rgba(150,170,255,.2);--sky:transparent}
+.sp body{background:transparent}
+.sp button:not([aria-pressed=true]):not(.k):not(.on){transition:box-shadow .3s,border-color .3s}
+.sp nav,.sp aside{background:rgba(10,14,40,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sp nav button:hover{background:rgba(150,110,255,.18)}
+.sp nav button[aria-pressed=true]{background:linear-gradient(135deg,rgba(46,70,190,.92),rgba(34,40,140,.92) 55%,rgba(96,52,190,.92));box-shadow:0 0 14px rgba(150,100,255,.4)}
+.sp #view{background:transparent}
+.sp #hud{background:rgba(10,14,40,.45);border-color:var(--line)}
+.sp .btns button{background:rgba(255,255,255,.06);border-color:rgba(160,180,255,.35);color:#eef2ff}
+.sp .btns button:hover{border-color:rgba(205,170,255,.7);box-shadow:0 0 14px rgba(160,100,255,.4)}
+.sp .btns button[aria-pressed=true]{background:linear-gradient(135deg,rgba(46,70,190,.92),rgba(34,40,140,.92) 55%,rgba(96,52,190,.92));border-color:rgba(205,170,255,.7);color:#fff}
+.sp th{color:var(--mute)}
+.sp tr.on td{background:rgba(150,110,255,.2)}
+.sp #tip{background:#1a1f55;color:#fff}
 </style>
 </head>
 <body>
@@ -149,7 +166,7 @@ const state={sel:'*',iso:false,ext:55,h:38,sl:0,cr:0,ex:0};
 
 // ---------- cảnh 3D ----------
 const view=$('view');
-const renderer=new THREE.WebGLRenderer({antialias:true});
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 view.prepend(renderer.domElement);
 const scene=new THREE.Scene();
@@ -770,10 +787,12 @@ renderer.domElement.addEventListener('pointerup',e=>{if(!downAt||Math.hypot(e.cl
  const tr=document.querySelector(`#info tr[data-i="${CSS.escape(hoverIdx)}"]`);document.querySelectorAll('#info tr').forEach(t=>t.classList.toggle('on',t===tr));tr?.scrollIntoView({block:'nearest',behavior:'smooth'});
  tip.textContent=label(m);const r=view.getBoundingClientRect();tip.style.display='block';tip.style.left=Math.min(e.clientX-r.left+14,r.width-tip.offsetWidth-6)+'px';tip.style.top=(e.clientY-r.top+14)+'px'});
 
-function bg(){const c=getComputedStyle(view).backgroundColor;scene.background=new THREE.Color(c);const dark=new THREE.Color(c).getHSL({}).l<.3;ground.material.color.set(dark?0x24262a:0xc9ccd0);render()}
+var SP=document.documentElement.classList.contains('sp');
+if(SP){grid.material.vertexColors=false;grid.material.color.set(0x8a7cff);grid.material.opacity=.32;grid.material.needsUpdate=true}
+function bg(){if(SP){scene.background=null;renderer.setClearColor(0,0);ground.material.color.set(0x141a4a);render();return}const c=getComputedStyle(view).backgroundColor;scene.background=new THREE.Color(c);const dark=new THREE.Color(c).getHSL({}).l<.3;ground.material.color.set(dark?0x24262a:0xc9ccd0);render()}
 new MutationObserver(bg).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',bg);
-function render(){const below=camera.position.y<.3;ground.material.opacity=below?.12:1;ground.material.transparent=below;ground.material.depthWrite=!below;renderer.render(scene,camera)}
+function render(){const below=camera.position.y<.3;ground.material.opacity=SP?(below?.05:.28):(below?.12:1);ground.material.transparent=SP||below;ground.material.depthWrite=!below;renderer.render(scene,camera)}
 controls.addEventListener('change',render);
 const ro=new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight,hh=$('hud').offsetHeight+12;renderer.setSize(w,h,false);camera.aspect=w/h;camera.setViewOffset(w,h,0,Math.min(hh,h*.4)/2,w,h);render()});ro.observe(view);ro.observe($('hud'));
 
