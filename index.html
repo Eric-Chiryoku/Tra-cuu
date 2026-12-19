@@ -637,11 +637,17 @@ function gtList(){
   const rows=GT.filter(g=>(!f.fl||g.fl===f.fl)&&(!f.zone||g.zone===f.zone));
   const vals=k=>[...new Set(GT.map(g=>g[k]))];
   const byFl=GFL.map(x=>[x[1],GT.filter(g=>g.fl===x[3]).length]);
+  const GZO=['Cánh Tây','Khu trung tâm','Pier trung tâm','Cánh Đông'];
+  const rng=a=>{a=a.slice().sort((x,y)=>x-y);const o=[];let i=0;while(i<a.length){let j=i;while(j+1<a.length&&a[j+1]===a[j]+1)j++;o.push(j>i+1?a[i]+'–'+a[j]:j===i+1?a[i]+', '+a[j]:''+a[i]);i=j+1}return o.join(', ')};
+  const zc=`<div class="plcg thzg">${GFL.map(x=>{const fl=x[3],a=GT.filter(g=>g.fl===fl);if(!a.length)return '';const zs=[...GZO,...[...new Set(a.map(g=>g.zone))].filter(z=>!GZO.includes(z))];
+    return `<div class="plcc thzc${f.fl===fl?' on':''}" role="button" tabindex="0" data-gtz="${esc(fl)}" data-gtq=""><span class="qpn">${esc(x[1])}</span><span class="qpc"><b>${a.length}</b> gate</span><span class="qpt">${zs.map(z=>{const k=a.filter(g=>g.zone===z).length;return k?`<button type="button" class="qty${f.fl===fl&&f.zone===z?' on':''}" data-gtz="${esc(fl)}" data-gtq="${esc(z)}">${esc(z)} ${k}</button>`:''}).join('')}</span><span class="qps">Gate ${rng(a.map(g=>g.n))}</span></div>`}).join('')}</div>`;
+  const body=GFL.map(x=>{const a=rows.filter(g=>g.fl===x[3]);if(!a.length)return '';return `<tr class="grp grz"><td colspan="4">${esc(x[1])} · ${a.length} gate</td></tr>`+[...GZO,...[...new Set(a.map(g=>g.zone))].filter(z=>!GZO.includes(z))].map(z=>{const c=a.filter(g=>g.zone===z);return c.length?`<tr class="grp"><td colspan="4">${esc(z)} · ${c.length}</td></tr>`+c.map(g=>`<tr data-i="${g.i}" tabindex="0"><td><b>${esc(g.k)}</b></td><td>${esc(g.floor)}</td><td>${esc(g.zone)}</td><td>${esc(g.sheet)}</td></tr>`).join(''):''}).join('')}).join('');
   return `<div class="filters">${keys.map(([k,l])=>`<select data-f="${k}" aria-label="${l}"><option value="">${l}: tất cả</option>${vals(k).sort().map(v=>`<option value="${esc(v)}" ${f[k]===v?'selected':''}>${esc(k==='fl'?FLN[v]||v:v)}</option>`).join('')}</select>`).join('')}</div>
-  ${S.cur?'':`<div class="panel" style="margin-bottom:14px"><h4>Mặt bằng phân bổ gate</h4><div id="vw1"></div><p class="note">Tìm hoặc chọn một gate trong bảng để làm sáng vị trí của gate đó trên bản vẽ.</p></div>`}
-  <div class="panel"><p class="lead" style="margin:0 0 10px"><b style="color:var(--ink)">${rows.length}</b> gate · ${byFl.map(([a,b])=>a+': '+b).join(' · ')}</p>
+  ${zc}${S.cur?'':`<div class="panel" style="margin-bottom:14px"><h4>Mặt bằng phân bổ gate</h4><div id="vw1"></div><p class="note">Tìm hoặc chọn một gate trong bảng để làm sáng vị trí của gate đó trên bản vẽ.</p></div>`}
+  ${f.fl?`<div class="panel"><p class="lead" style="margin:0 0 10px"><b style="color:var(--ink)">${rows.length}</b> gate · ${byFl.map(([a,b])=>a+': '+b).join(' · ')}</p>
   <div class="scroll"><table class="stack"><thead><tr><th>Gate</th><th>Tầng</th><th>Khu vực</th><th>Bản vẽ</th></tr></thead><tbody>
-  ${rows.map(g=>`<tr data-i="${g.i}" tabindex="0"><td><b>${esc(g.k)}</b></td><td>${esc(g.floor)}</td><td>${esc(g.zone)}</td><td>${esc(g.sheet)}</td></tr>`).join('')}</tbody></table></div></div>`}
+  ${body}</tbody></table></div></div>`:`<p class="lead thhint" style="margin:14px 2px;color:#9fb0d0">Bấm vào một tầng ở trên để xem danh sách gate.</p>`}`}
+if(!window.__gtzB){window.__gtzB=1;document.addEventListener('click',e=>{const b=e.target.closest('[data-gtz]');if(!b)return;e.preventDefault();e.stopPropagation();const z=b.dataset.gtz,t=b.dataset.gtq;if(S.f.fl===z&&(S.f.zone||'')===t){S.f.fl='';S.f.zone=''}else{S.f.fl=z;S.f.zone=t}render()},true)}
 function gtDetail(g){
   const same=GT.filter(o=>o.fl===g.fl&&o.zone===g.zone&&o!==g).map(o=>o.n).join(', ');
   return `<div class="dhead" id="det"><h3>${esc(g.k)}</h3><span class="st" style="background:#d6e6fb">${esc(g.floor)}</span></div>
@@ -824,7 +830,7 @@ function render(){
     else if(cur&&cur.t==='hv'){viewer(vb,cur.d.p.map(([pk,pts])=>({src:hvSrc(pk),title:hvTitle(pk),mk:[pts[0][0],pts[0][1],0],hits:pts.slice(1)})),0)}
     else if(cur&&cur.t==='pb'){const b=cur.d;viewer(vb,[{src:'ase/apron.jpg',title:'Sân đỗ · '+b.k,mk:[b.x,b.y,0],pts:pbPts(b),onPt:pbPick},{src:'gate/2f.jpg',title:'Tầng 2 (2F) · FLB '+b.st,mk:[b.fx,b.fy,0]}],0)}
     else if(cur&&cur.t==='gt'){const g=cur.d;viewer(vb,GFL.map(f=>({src:'gate/'+f[0]+'.jpg',title:f[1]+' · '+f[2],...(f[0]===g.anh?{mk:[g.x,g.y,0]}:{})})),GFL.findIndex(f=>f[0]===g.anh))}
-    else if(k==='mahieu'){const fl=S.f.fl;const l=GFL.map(f=>({src:'gate/'+f[0]+'.jpg',title:f[1]+' · '+f[2]}));viewer(vb,l,Math.max(0,GFL.findIndex(f=>f[3]===fl)))}
+    else if(k==='mahieu'){const fl=S.f.fl;const l=GFL.map(f=>({src:'gate/'+f[0]+'.jpg',title:f[1]}));viewer(vb,l,Math.max(0,GFL.findIndex(f=>f[3]===fl)))}
     else if(cur&&cur.t==='th'){const t=cur.d,l=(t.plan||[]).map(p=>({src:'thang/plan/'+p.anh+'.jpg',title:p.pl+' · '+p.sheet,mk:[p.x,p.y,0]}));if(t.det)l.push({src:'thang/'+String(t.det).padStart(3,'0')+'.jpg',title:'Bản vẽ chi tiết · trang '+t.det});viewer(vb,l,0);const kb=$('#kdBtn'),kp=$('#kdPan');if(kb&&kp){const op=()=>{if(kp.hidden){kp.hidden=false;if(!kp.dataset.v){kp.dataset.v=1;viewer($('#vwk'),kdImgs(t.k).map((u,i)=>({src:u,title:'Giấy chứng nhận '+t.k+' · trang '+(i+1),mk:null})),0)}kb.textContent='Ẩn giấy chứng nhận';kp.scrollIntoView({behavior:'smooth',block:'start'})}else{kp.hidden=true;kb.textContent='Xem giấy chứng nhận kiểm định ('+kdImgs(t.k).length+' trang)'}};kb.onclick=op;if(S.kdOpen){S.kdOpen=0;setTimeout(op,80)}app.querySelectorAll('[data-kdopen]').forEach(b=>b.onclick=()=>{if(kp.hidden)op();else kp.scrollIntoView({behavior:'smooth'})})}}
   }
 }
