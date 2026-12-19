@@ -182,6 +182,16 @@ footer .credit{margin-top:4px;font-weight:600;color:var(--blue2)}
 .panel .pb3f{height:min(78vh,780px)}
 .top .brand>img:first-child{border-radius:11px!important;box-shadow:0 2px 8px rgba(0,0,0,.28),0 0 0 .5px rgba(255,255,255,.45)!important}.acvlogo{border-radius:12px!important;box-shadow:0 2px 8px rgba(0,0,0,.22)!important}.acvsm{border-radius:7px!important;box-shadow:0 1px 4px rgba(0,0,0,.2)}.acvsm{display:none}@media(max-width:640px){.acvlogo{display:none!important}.acvsm{display:block;height:20px;width:auto;margin-top:3px;background:#fff;border-radius:4px;padding:1px 4px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));</script>
+<style>
+#app .tile.tic .th{display:flex;align-items:center;gap:14px}
+#app .tile.tic .tico{width:52px;height:52px;flex:none;padding:10px;border-radius:14px;color:#43C9E8;background:radial-gradient(circle at 30% 25%,rgba(67,201,232,.28),rgba(146,117,245,.16) 70%);border:1px solid rgba(67,201,232,.35);box-shadow:0 0 18px rgba(67,201,232,.18)}
+#app .tile.tic h3{margin:0;line-height:1.15}
+#app .tile.tic .ts{margin:3px 0 0;font-size:13.5px;opacity:.85}
+#app .tile.tic .n{margin-top:18px}
+#app .tile .kp .ki{width:15px;height:15px;vertical-align:-3px;margin-right:5px;color:#43C9E8;stroke-width:2.2}
+#app .tile .kp .w .ki{color:#F4C66A}
+#app .tile.tic:hover .tico{color:#fff;border-color:rgba(205,170,255,.8)}
+</style>
 </head>
 <body><!--space2--><style id="space2css">
 .hero.sp2{background:#05060a!important;min-height:clamp(480px,72vh,760px)}
@@ -334,22 +344,22 @@ for(int k=0;k<5;k++){float fk=float(k);vec2 gc=vec2(h(vec2(fk,3.))*2.4-1.2,h(vec
 col+=stars(uv,90.,.86)+stars(uv,190.,.9)*.7+stars(uv,40.,.965)*1.4;
 col+=stars(uv,320.,.75)*band*.8;
 for(int k=0;k<2;k++){float fk=float(k);float pe=9.+fk*6.;float tt=T+fk*4.3;float id=floor(tt/pe);float t=mod(tt,pe);if(t<1.3){float W=.5*R.x/m,H=.5*R.y/m;float sg=h(vec2(id,fk+3.))<.5?-1.:1.;vec2 dr=normalize(vec2(sg,-.42-.3*h(vec2(id,fk+5.))));vec2 st=vec2((h(vec2(id,fk+11.))*1.2-.6)*W-sg*.25,(.25+.7*h(vec2(id,fk+17.)))*H);vec2 hd=st+dr*t*1.05;vec2 q=uv0-hd;float a=dot(q,-dr);float pp=dot(q,vec2(-dr.y,dr.x));float ln=.32;float fd=sin(3.1416*t/1.3);float tr=step(0.,a)*smoothstep(ln,0.,a)*exp(-pp*pp*5e4);col+=vec3(.85,.9,1.)*(tr*.9+exp(-dot(q,q)*4e3)*.8)*fd;}}
-vec2 sc=R.x<R.y*1.1?vec2(-.5*R.x/m+.22,(.5*R.y-95.)/m):vec2(-.5*R.x/m+.4,.5*R.y/m-.17);if(S>-.5)sc.y+=S/m;float sd=length(uv0-sc);float sr=R.x<R.y*1.1?.065:.05;vec2 sv=(uv0-sc)/sr;float ou=max(sd-sr,0.);col+=vec3(.75,.82,1.)*(exp(-ou/sr*2.5)*.28+exp(-ou/sr*.7)*.05);if(sd<sr*1.02){float z=sqrt(max(1.-dot(sv,sv),0.));vec3 Nm=vec3(sv,z);float mar=smoothstep(.45,.65,fb(sv*1.8+3.));float cr=0.;for(int i=0;i<7;i++){float fi=float(i);vec2 cc=vec2(h(vec2(fi,21.)),h(vec2(fi,23.)))*1.6-.8;float rr=.08+.12*h(vec2(fi,29.));float dc=length(sv-cc)/rr;cr+=smoothstep(1.,.75,dc)*.12-smoothstep(1.15,1.,dc)*smoothstep(.9,1.,dc)*.1;}vec3 mc=vec3(.86,.86,.84)*(1.-mar*.32)*(.9+.15*fb(sv*9.))-cr;float li=clamp(dot(Nm,normalize(vec3(-.6,.4,.7))),0.,1.);mc*=.16+1.05*li;col=mix(col,mc,smoothstep(sr*1.02,sr*.97,sd));}
+vec2 sc=R.x<R.y*1.1?vec2(-.5*R.x/m+.22,(.5*R.y-95.)/m):vec2(-.5*R.x/m+.4,.5*R.y/m-.17);if(S>-.5)sc.y+=S/m;float sd=length(uv0-sc);float sr=R.x<R.y*1.1?.065:.05;vec2 sv=(uv0-sc)/sr;float ou=max(sd-sr,0.);col+=vec3(.78,.85,1.)*(exp(-ou/sr*2.5)*.42+exp(-ou/sr*.7)*.08);if(sd<sr*1.02){float z=sqrt(max(1.-dot(sv,sv),0.));vec3 Nm=vec3(sv,z);float mar=smoothstep(.45,.65,fb(sv*1.8+3.));float cr=0.;for(int i=0;i<7;i++){float fi=float(i);vec2 cc=vec2(h(vec2(fi,21.)),h(vec2(fi,23.)))*1.6-.8;float rr=.08+.12*h(vec2(fi,29.));float dc=length(sv-cc)/rr;cr+=smoothstep(1.,.75,dc)*.12-smoothstep(1.15,1.,dc)*smoothstep(.9,1.,dc)*.1;}vec3 mc=vec3(.86,.86,.84)*(1.-mar*.32)*(.9+.15*fb(sv*9.))-cr;float li=clamp(dot(Nm,normalize(vec3(-.6,.4,.7))),0.,1.);mc*=.3+1.2*li;col=mix(col,mc,smoothstep(sr*1.02,sr*.97,sd));}
 float pr=S>-.5?.27:.34;vec2 pc=vec2(.5*R.x/m-.18,-.02);if(R.x<R.y*1.1){pc=vec2(.5*R.x/m-.2,-.5*R.y/m+.08);pr=.36;if(S>-.5)pc.y=(.5*R.y-290.)/m;}if(S>-.5)pc.y+=S/m;
 vec2 pd=(uv0-pc)/pr;float r2=dot(pd,pd);
 if(P<.5)r2=9.;
 float rr=sqrt(r2);vec3 L=normalize(vec3(-.7,.35,.62));
 if(r2<1.){float z=sqrt(1.-r2);vec3 N=vec3(pd,z);float tl=.35;vec3 Nt=vec3(N.x,N.y*cos(tl)-N.z*sin(tl),N.y*sin(tl)+N.z*cos(tl));
 float lat=asin(clamp(Nt.y,-1.,1.));float lon=atan(Nt.x,Nt.z)+1.55+T*(R.x<R.y*1.1?.14:.05);vec2 sph=vec2(cos(lat)*cos(lon),cos(lat)*sin(lon))*1.6+vec2(sin(lat)*1.3,0.);vec2 s2=vec2(lon*1.2,lat*2.2);
-vec3 ec=texture2D(E,vec2(fract(lon/6.2832+.5),.5-lat/3.1416)).rgb;float land=dot(ec,vec3(.3,.5,.2))-.13;ec*=.8+.35*pow(z,.6);
+vec3 ec=texture2D(E,vec2(fract(lon/6.2832+.5),.5-lat/3.1416)).rgb;float land=dot(ec,vec3(.3,.5,.2))-.13;ec*=.95+.4*pow(z,.6);
 float cld=smoothstep(.57,.82,fb(vec2(lon*2.-T*.012,lat*4.)*1.3+fb(sph*3.+T*.01)));ec=mix(ec,vec3(.96),cld*.85);
-float dif=max(dot(N,L),0.);float lit=smoothstep(-.1,.25,dot(N,L));
+float dif=max(dot(N,L),0.);float lit=smoothstep(-.35,.2,dot(N,L));
 float spec=pow(max(dot(reflect(-L,N),vec3(0,0,1)),0.),60.)*(1.-smoothstep(0.,.02,land))*(1.-cld)*.35;
 vec3 night=vec3(1.,.75,.4)*smoothstep(.55,.75,fb(sph*14.))*smoothstep(0.,.02,land)*(1.-cld)*(1.-lit)*.35;
-vec3 ep=ec*(.03+1.1*dif*lit)+spec*vec3(.8,.9,1.)+night;ep+=vec3(.25,.5,1.)*pow(1.-z,2.5)*.6*(.3+.7*lit);
+vec3 ep=ec*(.13+1.35*dif*lit)+spec*vec3(.8,.9,1.)+night;ep+=vec3(.25,.5,1.)*pow(1.-z,2.5)*.6*(.3+.7*lit);
 col=mix(col,ep,smoothstep(1.,.985,r2)*P);}
 float atm=exp(-max(rr-1.,0.)*28.)*step(.99,rr)*(.35+.65*max(dot(normalize(vec3(pd,0.)),normalize(vec3(L.xy,0.))),0.));
-col+=P*vec3(.35,.6,1.)*atm*.9;
+col+=P*vec3(.35,.6,1.)*atm*1.15;
 col*=1.-.55*pow(length(q-.5)*1.25,2.);
 col=pow(col,vec3(.95));gl_FragColor=vec4(col,1.);}`;
 const EI=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src='img/earth.jpg'});
@@ -404,7 +414,7 @@ paint();})()</script><!--/music-->
 
 <section class="hero hasbg" id="hero"><div id="heroBg"><img class="bgimg" src="img/hero.jpg" alt=""><div class="bgfade"></div></div><div class="wrap">
   <div>
-    <div class="kick">Nhà ga T1 Cảng hàng không quốc tế Long Thành</div>
+    <div class="kick" lang="en">Long Thanh International Airport · Terminal T1</div>
     <div class="kline"></div><div class="ksub">Trung tâm khai thác ga Long Thành - Đội cơ điện lạnh</div>
     <h1>Tra cứu thiết bị</h1>
     <p>Gõ mã băng tải, tủ điện, thang, và các thiết bị để xem vị trí, thông số, tình trạng, tài liệu và bản vẽ.</p>
@@ -741,15 +751,32 @@ function aseViewOld(){
   ${VD.map(v=>`<g data-vd="${esc(v.id)}" tabindex="0" role="button" aria-label="${esc(v.l)}"><circle cx="${v.x}" cy="${v.y}" r="${v.id===sel?26:18}" fill="${GC[v.g]}" stroke="${v.id===sel?'#1a73e8':'#0006'}" stroke-width="${v.id===sel?7:2}"/><text x="${v.x}" y="${v.y-28}" text-anchor="middle" font-size="21" font-weight="700" fill="currentColor">${esc(v.id)}</text></g>`).join('')}
   </svg><p class="note">Sơ đồ vẽ theo tọa độ vị trí trên bản vẽ mặt bằng sân đỗ. Bấm một điểm để xem chi tiết.</p></div>`}
 
-const kp=f=>{let a=[];try{a=f()}catch(e){return ''}return `<div class="kp">${a.filter(x=>x&&x[0]!==0&&x[0]!=='0').map(([n,l,w])=>`<span class="${w?'w':''}">${w?'⚠ ':''}<b>${n}</b> ${l}</span>`).join('')}</div>`};
+const ICS={
+bhs:'<rect x="9" y="8" width="14" height="13" rx="2"/><path d="M13 8V5.5h6V8M14 12v5M18 12v5"/><path d="M3 25h26"/><circle cx="7" cy="27.5" r="1.5"/><circle cx="16" cy="27.5" r="1.5"/><circle cx="25" cy="27.5" r="1.5"/>',
+thang:'<path d="M4 26h6l12-14h6"/><path d="M4 21h4l12-14h8"/><path d="M10 26l2-5M15 20l2-5M20 14l2-5"/>',
+ase:'<path d="M16 3c1.2 0 2 1 2 2.6V12l10 6v3l-10-3v6l3 2.2V28l-5-1.4-5 1.4v-1.8l3-2.2v-6L4 21v-3l10-6V5.6C14 4 14.8 3 16 3z"/>',
+hvac:'<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="2"/><path d="M16 14c-1-4 0-8 3-8s2 5-1 8M18 16c4-1 8 0 8 3s-5 2-8-1M16 18c1 4 0 8-3 8s-2-5 1-8M14 16c-4 1-8 0-8-3s5-2 8 1"/>',
+mahieu:'<path d="M16 3v26M10 29h12"/><path d="M6 7h16l4 3-4 3H6zM26 15H10l-4 3 4 3h16z"/>',
+el:'<rect x="9" y="4" width="14" height="24" rx="1.5"/><path d="M16 9l-3 7h5l-3 7"/>',
+map:'<path d="M4 7l8-3 8 3 8-3v21l-8 3-8-3-8 3z"/><path d="M12 4v21M20 7v21"/>',
+doc:'<path d="M8 3h11l6 6v20H8z"/><path d="M19 3v6h6M12 15h9M12 20h9M12 25h6"/>',
+warn:'<path d="M16 4l13 23H3z"/><path d="M16 13v7M16 23.5v.5"/>',
+cert:'<rect x="4" y="5" width="24" height="17" rx="2"/><path d="M9 11h14M9 16h8"/><circle cx="22" cy="23" r="4"/><path d="M20 26.5V30l2-1 2 1v-3.5"/>',
+pbb:'<path d="M3 22h8l14-8h4"/><path d="M3 26h8l14-8"/><path d="M11 22v4M25 14v4"/>',
+vd:'<rect x="6" y="4" width="20" height="16" rx="2"/><path d="M16 8v8M12 12l4 4 4-4M16 20v8M11 28h10"/>',
+pin:'<path d="M16 29s-9-9-9-16a9 9 0 0118 0c0 7-9 16-9 16z"/><circle cx="16" cy="13" r="3.2"/>',
+fl:'<path d="M16 4l12 6-12 6-12-6z"/><path d="M4 16l12 6 12-6M4 22l12 6 12-6"/>'};
+const ico=(k,c)=>`<svg class="${c||'ic'}" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICS[k]}</svg>`;
+const kp=f=>{let a=[];try{a=f()}catch(e){return ''}return `<div class="kp">${a.filter(x=>x&&x[0]!==0&&x[0]!=='0').map(([n,l,w,ic,t])=>`<span class="${w?'w':''}" title="${t||l}">${ico(ic||(w?'warn':'doc'),'ki')}<b>${n}</b> ${l}</span>`).join('')}</div>`};
 function home(){
+  const T=(h,k,ti,sub,n,u,chips)=>`<a class="tile tic" href="#${h}"><div class="th">${ico(k,'tico')}<div><h3>${ti}</h3><p class="ts">${sub}</p></div></div><div class="n">${n} <small>${u}</small></div>${kp(chips)}</a>`;
   return `<h2>Chọn hệ thống</h2><p class="lead">${D.length.toLocaleString('vi')} thiết bị BHS, ${EL.length} thiết bị điện, ${TH.length} thang, ${VD.length} vị trí VDGS, ${MAPS.length} bản vẽ.</p>
   <div class="tiles">
-  <a class="tile" href="#bhs"><h3>Hệ thống BHS</h3><p>Hệ thống xử lý hành lý</p><p>Băng tải ICS · Tủ điện · Bản vẽ · O&amp;M</p><div class="n">${D.length.toLocaleString('vi')} <small>thiết bị</small></div>${kp(()=>[[EL.length,'tủ điện'],[MAPS.length,'bản vẽ'],[OM&&OM.docs?(Array.isArray(OM.docs)?OM.docs.length:Object.keys(OM.docs).length):0,'tài liệu O&M']])}</a>
-  <a class="tile" href="#thang"><h3>Hệ thống thang</h3><p>Thang máy · Thang cuốn · Thang bộ hành</p><p>Vị trí, tiến độ và kiểm định</p><div class="n">${TH.length} <small>thiết bị</small></div>${kp(()=>[[TH.filter(kdState).length,'cần chú ý kiểm định',1],[TH.filter(t=>KD[t.k]&&KD[t.k].img).length,'có GCN kiểm định']])}</a>
-  <a class="tile" href="#ase"><h3>Hệ thống ASE</h3><p>Thiết bị phục vụ tại vị trí đỗ</p><div class="n">${PBST().length} <small>vị trí bãi đỗ</small></div>${kp(()=>[[PB.length,'cầu PBB'],[VD.length,'đầu VDGS'],[PB.filter(b=>b.x2&&b.x2.doi).length,'cầu đổi so với BOQ',1]])}</a>
-  <a class="tile" href="#hvac"><h3>Hệ thống HVAC</h3><p>Điều hòa thông gió và điều khiển không khí</p><p>AHU · FCU · Quạt · Bản vẽ cơ khí</p><div class="n">${HV.length.toLocaleString('vi')} <small>thiết bị</small></div>${kp(()=>[[HV.filter(r=>r.p&&r.p.length).length.toLocaleString('vi'),'có vị trí trên bản vẽ'],[Object.keys(HVP).length,'trang bản vẽ']])}</a>
-  <a class="tile" href="#mahieu"><h3>Mã hiệu phục vụ trong nhà ga</h3><p>Vị trí các Gate theo tầng</p><p>Tầng trệt · Tầng 1 · Tầng 2</p><div class="n">${GT.length} <small>gate</small></div>${kp(()=>[[3,'tầng'],[PBST().length,'FLB']])}</a>
+  ${T('bhs','bhs','BHS','Xử lý hành lý',D.length.toLocaleString('vi'),'thiết bị',()=>[[EL.length,'tủ điện',0,'el'],[MAPS.length,'bản vẽ',0,'map'],[OM&&OM.docs?(Array.isArray(OM.docs)?OM.docs.length:Object.keys(OM.docs).length):0,'O&amp;M',0,'doc','tài liệu O&amp;M']])}
+  ${T('thang','thang','Thang','Máy · Cuốn · Bộ hành',TH.length,'thiết bị',()=>[[TH.filter(kdState).length,'kiểm định',1,'warn','cần chú ý kiểm định'],[TH.filter(t=>KD[t.k]&&KD[t.k].img).length,'GCN',0,'cert','có giấy chứng nhận kiểm định']])}
+  ${T('ase','ase','ASE','Phục vụ tàu bay',PBST().length,'vị trí đỗ',()=>[[PB.length,'PBB',0,'pbb','cầu dẫn hành khách PBB'],[VD.length,'VDGS',0,'vd','đầu dẫn đỗ VDGS'],[PB.filter(b=>b.x2&&b.x2.doi).length,'đổi BOQ',1,'warn','cầu thay đổi so với BOQ']])}
+  ${T('hvac','hvac','HVAC','AHU · FCU · Quạt',HV.length.toLocaleString('vi'),'thiết bị',()=>[[HV.filter(r=>r.p&&r.p.length).length.toLocaleString('vi'),'vị trí',0,'pin','có vị trí trên bản vẽ'],[Object.keys(HVP).length,'bản vẽ',0,'map','trang bản vẽ cơ khí']])}
+  ${T('mahieu','mahieu','Mã hiệu','Gate trong nhà ga',GT.length,'gate',()=>[[3,'tầng',0,'fl'],[PBST().length,'FLB',0,'pbb','cầu ống lồng FLB']])}
   </div>`}
 
 const TT={bhs:['Hệ thống BHS','Hệ thống xử lý hành lý: băng tải ICS, tủ điện, thiết bị điện và bản vẽ mặt bằng bố trí.'],thang:['Hệ thống thang','Thang máy, thang cuốn và thang bộ hành: vị trí trên mặt bằng, thông số, tiến độ và kiểm định.'],ase:['Hệ thống ASE','Hệ VDGS (đầu dẫn đỗ tàu bay: bản đồ, mô hình 3D, bản vẽ, S/N, tọa độ) và Hệ PBB (cầu dẫn hành khách: 2 cầu tại mỗi vị trí đỗ, vị trí trên sân đỗ và VDGS liên quan).'],hvac:['Hệ thống HVAC','Điều hòa thông gió: AHU, FCU và quạt, với vị trí trên bản vẽ mặt bằng và sơ đồ nguyên lý cơ khí.'],mahieu:['Mã hiệu phục vụ trong nhà ga','Vị trí các Gate được phân bổ tại các tầng, theo bản vẽ mặt bằng đồ họa và bảng hiệu (LTIA_PTB_I_SI). Chọn một gate để xem vị trí sáng trên bản vẽ.']};
