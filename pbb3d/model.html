@@ -60,7 +60,7 @@ dialog::backdrop{background:#000a}
 @media(max-width:1100px){.app{grid-template-columns:220px minmax(0,1fr)}aside{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.app{height:auto}#view{height:72vh}nav{max-height:72vh}}
 @media(max-width:700px){.app{display:block}nav{max-height:none;display:flex;overflow-x:auto;padding:6px;gap:4px;border-right:0;border-bottom:1px solid var(--line)}nav h3{display:none}nav button{flex:none;width:auto;border-radius:6px;padding:6px 10px}#view{height:78vh}#hud{gap:4px 12px;padding:8px}#hud label{flex:1 1 120px}}
 </style>
-<script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/controls/":"../vendor/three/controls/"}}</script>
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/controls/":"../vendor/three/controls/","three/addons/loaders/":"../vendor/three/loaders/"}}</script>
 <style>
 /* thanh điều khiển gọn: chữ nhỏ, một hàng, có nút thu gọn */
 #hud{left:8px;right:auto;bottom:8px;max-width:calc(100% - 16px);gap:2px 12px;padding:6px 8px;border-radius:6px}
@@ -110,6 +110,7 @@ dialog::backdrop{background:#000a}
 <button id="bFit" type="button">Căn khung nhìn</button>
 <button id="bWalk" type="button" aria-pressed="false">Đi vào bên trong</button>
 <button id="bCab" type="button">Tủ điện</button>
+<button id="bIfc" type="button" aria-pressed="false" hidden title="Mô hình kết cấu chuẩn từ file IFC của nhà sản xuất">Mô hình chuẩn (IFC)</button>
 <button id="bHud" type="button" aria-expanded="true" title="Ẩn/hiện thanh trượt">▾ Thu gọn</button>
 </div>
 <label>Độ vươn ống <b id="vExt"></b><input id="ext" type="range" min="0" max="100" value="55"></label>
@@ -726,7 +727,7 @@ function infoHTML(){
  </tbody></table>`;
  if($('bDoor'))$('bDoor').onclick=toggleDoor;
  $('fig').onclick=()=>{$('dlgImg').src=`img/fig-${f.id}.jpg`;$('dlg').showModal()}}
-function select(id,keepCam){state.sel=id;hoverIdx=null;navHTML();infoHTML();update();paint();if(!keepCam)fit();snap();
+function select(id,keepCam){if(ifcOn)ifcShow(false);state.sel=id;hoverIdx=null;navHTML();infoHTML();update();paint();if(!keepCam)fit();snap();
  const b=document.querySelector(`nav [data-f="${CSS.escape(id)}"]`);b?.scrollIntoView({block:'nearest'});
  try{history.replaceState(null,'',id==='*'?location.pathname+location.search:'#fig-'+id)}catch{}}
 $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(b.dataset.f)});
@@ -756,6 +757,28 @@ function startWalk(){if(walk!==null){stopWalk();return}
  walk=requestAnimationFrame(step)}
 $('bWalk').onclick=startWalk;
 $('bCab').onclick=()=>{state.iso=true;$('bIso').setAttribute('aria-pressed','true');select('8-1');if(!doorTo)toggleDoor();if($('hud').classList.contains('min')===false&&$('view').clientHeight<620)$('bHud').click()};
+
+// ---------- mô hình chuẩn A3-431 từ file IFC (Tekla), rút gọn còn ~460 nghìn tam giác ----------
+const IFC_OK=!Q.get('model')||/A3-431/i.test(Q.get('model'));
+var ifcG=null,ifcOn=false,ifcInfo=null;
+if(IFC_OK)$('bIfc').hidden=false;
+const ifcNote=`<h2>Mô hình chuẩn A3-431 (IFC)</h2><p class="en">Kết cấu thép từ file IFC của nhà sản xuất (Tekla Structures), rút gọn để xem trên web</p>
+<p>Mô hình ở trạng thái ống vươn hết (tâm rotunda đến mũi cabin ≈ 43,5 m). File gốc không có cột dẫn động (bánh xe) nên phần này không hiển thị. Màu đã tô lại theo màu cầu, không phải màu phân loại của Tekla.</p>
+<table><tr><th>Hạng mục</th><th>Kích thước đo từ IFC</th></tr>
+<tr><td>Ống A (rộng × dài)</td><td>1,75 × 16,2 m</td></tr><tr><td>Ống B</td><td>2,13 × 14,6 m</td></tr><tr><td>Ống C</td><td>2,52 × 15,5 m</td></tr>
+<tr><td>Sàn đến mái A / B / C</td><td>2,3 / 2,6 / 2,9 m</td></tr><tr><td>Đoạn chồng giữa 2 ống</td><td>≈ 4,1 m</td></tr><tr><td>Rotunda</td><td>Ø ≈ 2,6 m</td></tr><tr><td>Cabin rộng</td><td>3,8 m</td></tr></table>
+<p class="note">Bấm lại nút “Mô hình chuẩn (IFC)” để trở về mô hình tham số có danh mục linh kiện và thanh trượt chuyển động.</p>`;
+function ifcFit(){const b=new THREE.Box3().setFromObject(ifcG),c=b.getCenter(new THREE.Vector3()),r=b.getSize(new THREE.Vector3()).length()/2;
+ const dir=new THREE.Vector3(-.55,.42,.72).normalize(),d=r/Math.sin(camera.fov*Math.PI/360)*1.02;controls.target.copy(c);camera.position.copy(c).add(dir.multiplyScalar(d));controls.update();render()}
+function ifcShow(on){ifcOn=on;root.visible=!on;if(ifcG)ifcG.visible=on;$('bIfc').setAttribute('aria-pressed',on);
+ document.querySelectorAll('#hud label').forEach(l=>l.style.display=on?'none':'');['bAll','bIso','bFit','bWalk','bCab'].forEach(i=>$(i).disabled=on);
+ if(on){ifcInfo=$('info').innerHTML;$('info').innerHTML=ifcNote;ifcFit()}else{if(ifcInfo!==null)$('info').innerHTML=ifcInfo;fit()}}
+$('bIfc').onclick=async()=>{if(walk!==null)stopWalk();if(ifcG){ifcShow(!ifcOn);return}
+ const b=$('bIfc'),t=b.textContent;b.disabled=true;
+ try{const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+  const g=await new GLTFLoader().loadAsync(/claudeusercontent\.com$/.test(location.hostname)?'/_blob/c205534b690b71a6ddd4fa1e28b0d883':'ifc/a3431.glb',e=>{if(e.total)b.textContent='Đang tải '+Math.round(e.loaded/e.total*100)+'%'});
+  ifcG=g.scene;ifcG.traverse(o=>{if(o.isMesh){o.material.side=THREE.DoubleSide;o.raycast=()=>{}}});scene.add(ifcG);b.textContent=t;b.disabled=false;ifcShow(true)}
+ catch(e){b.textContent='Không tải được mô hình IFC';b.disabled=false;setTimeout(()=>b.textContent=t,4000)}};
 renderer.domElement.addEventListener('pointerdown',()=>{if(walk!==null)stopWalk()});
 for(const[id,k]of[['ext','ext'],['hc','h'],['sl','sl'],['cr','cr'],['ex','ex']])$(id).addEventListener('input',e=>{state[k]=+e.target.value;update();paint();snap()});
 
