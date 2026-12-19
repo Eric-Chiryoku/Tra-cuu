@@ -266,6 +266,24 @@ html.sp2ok .asef{border-color:var(--line);border-radius:12px}
 html.sp2ok .pb3f{background:transparent!important;color-scheme:dark}
 html.sp2ok .pb3f:fullscreen{background:#05060a!important}
 html.sp2ok footer{border-top-color:#ffffff1f!important;color:#aab4cc!important}html.sp2ok footer .credit{color:#ffd27a!important}
+html.sp2ok .hero h1{font-weight:500!important;color:#f1f5ff!important}
+html.sp2ok .hero .wrap p{color:#b8c2d4!important}
+html.sp2ok .hero .sbox input{background:rgba(6,10,28,.78)!important;border-color:rgba(110,200,255,.6)!important;color:#fff!important}
+html.sp2ok .hero .sbox input::placeholder{color:rgba(205,218,238,.72)}
+html.sp2ok .btn.pri{background:linear-gradient(135deg,#18a4dc,#2563eb)!important;border-color:rgba(120,210,255,.6)!important;color:#fff!important}
+html.sp2ok .btn.pri:hover{box-shadow:0 0 18px rgba(60,190,255,.6),0 0 40px rgba(40,120,255,.3)!important;border-color:rgba(150,225,255,.9)!important}
+html.sp2ok .hero.sp2 .sbox .btn.pri{background:linear-gradient(135deg,#18a4dc,#2563eb)!important;border-color:rgba(120,210,255,.6)!important}
+html.sp2ok .hero.sp2 .sbox .btn.pri:hover,html.sp2ok .hero.sp2 .sbox .btn.pri:focus-visible{background:linear-gradient(135deg,#22b8ee,#2f6ff5)!important;border-color:rgba(150,225,255,.9)!important;box-shadow:0 0 18px rgba(60,190,255,.6),0 0 44px rgba(40,120,255,.35)}
+html.sp2ok{--brand-bg:#080D1C;--card:#17264D;--tt:#E5ECF8;--acc1:#43C9E8;--neb:#9275F5;--warn:#F4C66A}
+html.sp2ok body{background:#080D1C!important}
+html.sp2ok #app .tiles .tile{background:radial-gradient(120% 90% at 0% 0%,rgba(67,201,232,.10),transparent 55%),linear-gradient(140deg,rgba(23,38,77,.80),rgba(23,38,77,.66) 60%,rgba(146,117,245,.20));border:1px solid rgba(67,201,232,.22);color:#E5ECF8}
+html.sp2ok #app .tiles .tile:hover,html.sp2ok #app .tiles .tile:focus-visible{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(146,117,245,.38),rgba(67,201,232,.10) 45%,transparent 70%),linear-gradient(140deg,rgba(28,46,92,.9),rgba(23,38,77,.82) 60%,rgba(146,117,245,.28));border-color:rgba(67,201,232,.6);box-shadow:0 10px 34px #0007,0 0 20px rgba(67,201,232,.28),0 0 50px rgba(146,117,245,.25)}
+html.sp2ok #app .tile h3{color:#E5ECF8}html.sp2ok #app .tile p{color:#aeb9cf}html.sp2ok #app .tile .n{color:#E5ECF8}html.sp2ok #app .tile .n small{color:#9fb0cc}
+.tile .kp{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tile .kp span{font-size:13px;line-height:1.2;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(67,201,232,.25);color:#cfd8ea}
+.tile .kp b{color:#43C9E8;font-weight:700}
+.tile .kp span.w{background:rgba(244,198,106,.12);border-color:rgba(244,198,106,.5);color:#F4C66A}.tile .kp span.w b{color:#F4C66A}
+html.sp2ok #app:has(.tiles) h2::after,html.sp2ok #app .shead h2::after{background:linear-gradient(90deg,#43C9E8,#9275F5)!important}
 @supports (-webkit-touch-callout:none){#app:has(.tiles) h2,html.sp2ok #app .shead h2{background:none!important;filter:none!important;color:#eaf0ff!important;-webkit-text-fill-color:#eaf0ff;text-shadow:0 0 18px rgba(130,160,255,.55)}}
 </style>
 <script>
@@ -336,7 +354,31 @@ function draw(t){if(vis)f1(t);if(f2)f2(t)}
 function loop(t){requestAnimationFrame(loop);if(document.hidden||t-last<40)return;last=t;draw(t)}
 addEventListener('resize',()=>draw(performance.now()));addEventListener('scroll',()=>draw(performance.now()),{passive:true});new MutationObserver(()=>draw(performance.now())).observe(document.getElementById('app'),{childList:true});draw(0);if(!still)requestAnimationFrame(loop);
 });
-</script><!--/space2-->
+</script><!--/space2--><!--music--><style>#musRow{display:flex;justify-content:flex-end;padding:10px 16px 0}#musBtn{position:fixed;right:16px;bottom:16px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid rgba(160,180,255,.45);background:rgba(20,26,70,.55);color:#dfe6ff;font-size:20px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 0 14px rgba(140,100,255,.35);display:grid;place-items:center;transition:box-shadow .3s,transform .2s}#musBtn:hover{box-shadow:0 0 22px rgba(170,120,255,.7);transform:translateY(-2px)}#musBtn.off{opacity:.6}#musBtn svg{width:22px;height:22px}#musRow #musBtn{position:static}</style>
+<button id="musBtn" type="button" aria-label="Bật/tắt nhạc nền" title="Bật/tắt nhạc nền"></button>
+<script>(function(){
+const KEY='musOff';let ctx=null,master=null,on=false,timer=null;const btn=document.getElementById('musBtn');
+const ICON_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+const ICON_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M3 3l18 18"/></svg>';
+const place=()=>{const ft=document.querySelector('footer');if(ft&&!document.getElementById('musRow')){const r=document.createElement('div');r.id='musRow';r.appendChild(btn);ft.appendChild(r)}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',place);else place();
+const paint=()=>{btn.innerHTML=on?ICON_ON:ICON_OFF;btn.classList.toggle('off',!on)};
+function build(){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0;
+ const len=ctx.sampleRate*5,ir=ctx.createBuffer(2,len,ctx.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+ const rev=ctx.createConvolver();rev.buffer=ir;const wet=ctx.createGain();wet.gain.value=.75;const dry=ctx.createGain();dry.gain.value=.35;
+ const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.Q.value=.4;
+ const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.05;lg.gain.value=350;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
+ lp.connect(dry);lp.connect(rev);rev.connect(wet);dry.connect(master);wet.connect(master);master.connect(ctx.destination);
+ const CH=[[45,52,57,59,64],[41,48,55,57,64],[43,50,55,59,62],[40,47,55,59,64]];let ci=0;const mf=n=>440*Math.pow(2,(n-69)/12);
+ function chord(){const t=ctx.currentTime,ns=CH[ci++%CH.length];ns.forEach((n,i)=>{[-4,4].forEach(dt=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=i<2?'sine':'triangle';o.frequency.value=mf(n);o.detune.value=dt;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime((i<2?.05:.028),t+5);g.gain.setValueAtTime((i<2?.05:.028),t+11);g.gain.linearRampToValueAtTime(0,t+17);o.connect(g);g.connect(lp);o.start(t);o.stop(t+17.5)})});
+  for(let k=0;k<3;k++){const st=t+2+Math.random()*10,n=ns[2+Math.floor(Math.random()*3)]+12+(Math.random()<.5?12:0),o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=mf(n);g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(.022,st+.03);g.gain.exponentialRampToValueAtTime(.0001,st+4);o.connect(g);g.connect(rev);o.start(st);o.stop(st+4.2)}}
+ chord();timer=setInterval(chord,12000)}
+function start(){if(!ctx)build();ctx.resume();master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.9,ctx.currentTime,1.5);on=true;paint()}
+function stop(){if(ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.4);setTimeout(()=>{if(!on)ctx.suspend()},1500)}on=false;paint()}
+btn.addEventListener('click',e=>{e.stopPropagation();if(on){stop();localStorage.setItem(KEY,'1')}else{localStorage.removeItem(KEY);start()}});
+const first=()=>{removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);if(!on&&!localStorage.getItem(KEY))start()};
+addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
+document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume()});
+paint();})()</script><!--/music-->
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><img src="img/logo-clear.png" alt="Logo Cảng HKQT Long Thành" style="height:44px;width:44px;border-radius:8px;display:block;flex:none;box-shadow:0 0 0 1px #ffffff55"><span>Tra cứu thiết bị<img class="acvsm" src="img/acv-clear.png" alt="ACV · Cảng hàng không quốc tế Long Thành"></span></a>
   <img class="acvlogo" src="img/acv-clear.png" alt="ACV · Cảng hàng không quốc tế Long Thành" style="margin-left:auto;margin-right:12px;height:40px;max-width:42vw;object-fit:contain;background:#fff;border-radius:8px;padding:3px 8px;display:block"><button class="btn" id="mgBtn" type="button">Quản lý</button>
@@ -656,14 +698,15 @@ function aseViewOld(){
   ${VD.map(v=>`<g data-vd="${esc(v.id)}" tabindex="0" role="button" aria-label="${esc(v.l)}"><circle cx="${v.x}" cy="${v.y}" r="${v.id===sel?26:18}" fill="${GC[v.g]}" stroke="${v.id===sel?'#1a73e8':'#0006'}" stroke-width="${v.id===sel?7:2}"/><text x="${v.x}" y="${v.y-28}" text-anchor="middle" font-size="21" font-weight="700" fill="currentColor">${esc(v.id)}</text></g>`).join('')}
   </svg><p class="note">Sơ đồ vẽ theo tọa độ vị trí trên bản vẽ mặt bằng sân đỗ. Bấm một điểm để xem chi tiết.</p></div>`}
 
+const kp=f=>{let a=[];try{a=f()}catch(e){return ''}return `<div class="kp">${a.filter(x=>x&&x[0]!==0&&x[0]!=='0').map(([n,l,w])=>`<span class="${w?'w':''}">${w?'⚠ ':''}<b>${n}</b> ${l}</span>`).join('')}</div>`};
 function home(){
   return `<h2>Chọn hệ thống</h2><p class="lead">${D.length.toLocaleString('vi')} thiết bị BHS, ${EL.length} thiết bị điện, ${TH.length} thang, ${VD.length} vị trí VDGS, ${MAPS.length} bản vẽ.</p>
   <div class="tiles">
-  <a class="tile" href="#bhs"><h3>Hệ thống BHS</h3><p>Hệ thống xử lý hành lý</p><p>Băng tải ICS · Tủ điện · Bản vẽ · O&amp;M</p><div class="n">${D.length.toLocaleString('vi')} <small>thiết bị</small></div></a>
-  <a class="tile" href="#thang"><h3>Hệ thống thang</h3><p>Thang máy · Thang cuốn · Thang bộ hành</p><p>Vị trí, tiến độ và kiểm định</p><div class="n">${TH.length} <small>thiết bị</small></div>${(()=>{const n=TH.filter(kdState).length;return n?`<p style="margin:8px 0 0"><span class="st kd-r">⚠ ${n} thang cần chú ý kiểm định</span></p>`:''})()}</a>
-  <a class="tile" href="#ase"><h3>Hệ thống ASE</h3><p>Thiết bị phục vụ tại vị trí đỗ</p><div class="n">${PBST().length} <small>vị trí bãi đỗ</small></div></a>
-  <a class="tile" href="#hvac"><h3>Hệ thống HVAC</h3><p>Điều hòa thông gió và điều khiển không khí</p><p>AHU · FCU · Quạt · Bản vẽ cơ khí</p><div class="n">${HV.length.toLocaleString('vi')} <small>thiết bị</small></div></a>
-  <a class="tile" href="#mahieu"><h3>Mã hiệu phục vụ trong nhà ga</h3><p>Vị trí các Gate theo tầng</p><p>Tầng trệt · Tầng 1 · Tầng 2</p><div class="n">${GT.length} <small>gate</small></div></a>
+  <a class="tile" href="#bhs"><h3>Hệ thống BHS</h3><p>Hệ thống xử lý hành lý</p><p>Băng tải ICS · Tủ điện · Bản vẽ · O&amp;M</p><div class="n">${D.length.toLocaleString('vi')} <small>thiết bị</small></div>${kp(()=>[[EL.length,'tủ điện'],[MAPS.length,'bản vẽ'],[OM&&OM.docs?(Array.isArray(OM.docs)?OM.docs.length:Object.keys(OM.docs).length):0,'tài liệu O&M']])}</a>
+  <a class="tile" href="#thang"><h3>Hệ thống thang</h3><p>Thang máy · Thang cuốn · Thang bộ hành</p><p>Vị trí, tiến độ và kiểm định</p><div class="n">${TH.length} <small>thiết bị</small></div>${kp(()=>[[TH.filter(kdState).length,'cần chú ý kiểm định',1],[TH.filter(t=>KD[t.k]&&KD[t.k].img).length,'có GCN kiểm định']])}</a>
+  <a class="tile" href="#ase"><h3>Hệ thống ASE</h3><p>Thiết bị phục vụ tại vị trí đỗ</p><div class="n">${PBST().length} <small>vị trí bãi đỗ</small></div>${kp(()=>[[PB.length,'cầu PBB'],[VD.length,'đầu VDGS'],[PB.filter(b=>b.x2&&b.x2.doi).length,'cầu đổi so với BOQ',1]])}</a>
+  <a class="tile" href="#hvac"><h3>Hệ thống HVAC</h3><p>Điều hòa thông gió và điều khiển không khí</p><p>AHU · FCU · Quạt · Bản vẽ cơ khí</p><div class="n">${HV.length.toLocaleString('vi')} <small>thiết bị</small></div>${kp(()=>[[HV.filter(r=>r.p&&r.p.length).length.toLocaleString('vi'),'có vị trí trên bản vẽ'],[Object.keys(HVP).length,'trang bản vẽ']])}</a>
+  <a class="tile" href="#mahieu"><h3>Mã hiệu phục vụ trong nhà ga</h3><p>Vị trí các Gate theo tầng</p><p>Tầng trệt · Tầng 1 · Tầng 2</p><div class="n">${GT.length} <small>gate</small></div>${kp(()=>[[3,'tầng'],[PBST().length,'FLB']])}</a>
   </div>`}
 
 const TT={bhs:['Hệ thống BHS','Hệ thống xử lý hành lý: băng tải ICS, tủ điện, thiết bị điện và bản vẽ mặt bằng bố trí.'],thang:['Hệ thống thang','Thang máy, thang cuốn và thang bộ hành: vị trí trên mặt bằng, thông số, tiến độ và kiểm định.'],ase:['Hệ thống ASE','Hệ VDGS (đầu dẫn đỗ tàu bay: bản đồ, mô hình 3D, bản vẽ, S/N, tọa độ) và Hệ PBB (cầu dẫn hành khách: 2 cầu tại mỗi vị trí đỗ, vị trí trên sân đỗ và VDGS liên quan).'],hvac:['Hệ thống HVAC','Điều hòa thông gió: AHU, FCU và quạt, với vị trí trên bản vẽ mặt bằng và sơ đồ nguyên lý cơ khí.'],mahieu:['Mã hiệu phục vụ trong nhà ga','Vị trí các Gate được phân bổ tại các tầng, theo bản vẽ mặt bằng đồ họa và bảng hiệu (LTIA_PTB_I_SI). Chọn một gate để xem vị trí sáng trên bản vẽ.']};
