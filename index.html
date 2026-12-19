@@ -206,6 +206,7 @@ footer .credit{margin-top:4px;font-weight:600;color:var(--blue2)}
 #app .tile .kp span{font-size:11px!important;padding:3px 7px!important}
 #app .tile .kp .ki{width:12px;height:12px;margin-right:3px}
 #app .tiles .tile:last-child:nth-child(odd){grid-column:1/-1}
+#app .tile .kp .dsk{display:none}
 #app .tile .kp span{white-space:nowrap}
 }
 </style>
@@ -808,7 +809,7 @@ function home(){
   <div class="tiles">
   ${T('bhs','bhs','BHS','Xử lý hành lý',MAPS.length,'bản vẽ',()=>[[OM&&OM.docs?(Array.isArray(OM.docs)?OM.docs.length:Object.keys(OM.docs).length):0,'O&amp;M',0,'doc','tài liệu O&amp;M']])}
   ${T('thang','thang','Thang','Máy · Cuốn · Bộ hành',TH.length,'thiết bị',()=>[[TH.filter(kdState).length,'kiểm định',1,'warn','cần chú ý kiểm định'],[TH.filter(t=>KD[t.k]&&KD[t.k].img).length,'GCN',0,'cert','có giấy chứng nhận kiểm định']])}
-  ${T('ase','ase','ASE','Phục vụ tàu bay',PBST().length,'vị trí đỗ',()=>[[PB.length,'PBB',0,'pbb','cầu dẫn hành khách PBB'],[VD.length,'VDGS PTB',0,'vd','đầu dẫn đỗ VDGS tại nhà ga (PTB)'],[88,'VDGS Remote stands',0,'vd','đầu dẫn đỗ VDGS tại bãi đỗ xa (Remote stands)']])}
+  ${T('ase','ase','ASE','Phục vụ tàu bay',PBST().length,'vị trí đỗ',()=>[[PB.length,'PBB',0,'pbb','cầu dẫn hành khách PBB'],[VD.length,'VDGS PTB',0,'vd','đầu dẫn đỗ VDGS tại nhà ga (PTB)'],[88,'VDGS Remote<span class="dsk"> stands</span>',0,'vd','đầu dẫn đỗ VDGS tại bãi đỗ xa (Remote stands)']])}
   ${T('hvac','hvac','HVAC','AHU · FCU · Quạt',HV.length.toLocaleString('vi'),'thiết bị',()=>[[HV.filter(r=>r.p&&r.p.length).length.toLocaleString('vi'),'vị trí',0,'pin','có vị trí trên bản vẽ'],[Object.keys(HVP).length,'bản vẽ',0,'map','trang bản vẽ cơ khí']])}
   ${T('mahieu','mahieu','Mã hiệu','Gate trong nhà ga',GT.length,'gate',()=>[[3,'tầng',0,'fl'],[PBST().length,'FLB',0,'pbb','cầu ống lồng FLB']])}
   </div>`}
