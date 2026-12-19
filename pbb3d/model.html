@@ -110,7 +110,6 @@ dialog::backdrop{background:#000a}
 <button id="bFit" type="button">Căn khung nhìn</button>
 <button id="bWalk" type="button" aria-pressed="false">Đi vào bên trong</button>
 <button id="bCab" type="button">Tủ điện</button>
-<button id="bIfc" type="button" aria-pressed="false" hidden title="Mô hình kết cấu chuẩn từ file IFC của nhà sản xuất">Mô hình chuẩn (IFC)</button>
 <button id="bHud" type="button" aria-expanded="true" title="Ẩn/hiện thanh trượt">▾ Thu gọn</button>
 </div>
 <label>Độ vươn ống <b id="vExt"></b><input id="ext" type="range" min="0" max="100" value="55"></label>
@@ -211,12 +210,17 @@ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 // ---------- kích thước (ước lượng, m) ----------
 // tham số cầu (từ danh sách PBB qua ?n=&min=&max=&id=&model=); mặc định là cầu 3 ống mẫu
 const Q=new URLSearchParams(location.search),NT=Q.get('n')==='2'?2:3,RMIN=+Q.get('min')||0,RMAX=+Q.get('max')||0;
-// kích thước theo mô hình chuẩn A3-431 (file IFC Tekla của nhà sản xuất): ống A/B/C dài 16,2/14,6/15,5 m,
-// rộng 1,75/2,13/2,52 m, sàn đến mái 2,3/2,6/2,9 m, rotunda Ø≈2,6 m, sàn rotunda cao ≈6,75 m.
-// Cầu loại khác: chiều dài ống co giãn theo độ vươn thu ngắn nhất (A3-431 thu ngắn 22,5 m).
-// cầu 2 ống theo mô hình chuẩn A2-383: ống A 1,75 × 18,93 m, ống C (ngoài) 2,13 × 18,27 m, vươn 25,3–38,6 m.
-const H0=6.75,RR=1.3,K=RMIN?(RMIN-(NT===3?6.16:4.46))/(NT===3?16.34:20.84):1;
-const LA=+((NT===3?16.2:18.93)*K).toFixed(2),LB=+(14.6*K).toFixed(2),LC=+((NT===3?15.5:18.27)*K).toFixed(2),L=LC;
+// Kích thước chuẩn đo từ file IFC (Tekla) của nhà sản xuất, ở trạng thái vươn hết:
+//  A3-431 (3 ống, 22,5–43,1 m): ống A/B/C dài 16,2/14,6/15,5 m, rộng 1,75/2,13/2,52 m, sàn đến mái 2,3/2,6/2,9 m
+//  A2-383 (2 ống, 25,3–38,3 m): ống A 1,75 × 18,93 m, ống C (ngoài) 2,13 × 18,27 m
+//  chung: rotunda Ø≈2,6 m, sàn rotunda cao ≈6,75 m, đoạn chồng giữa 2 ống khi vươn hết ≈4,1 m, cabin rộng 3,8 m.
+// Loại khác chưa có IFC: chiều dài ống suy theo hành trình mỗi đoạn s (theo quy luật của 2 file IFC):
+//  3 ống: s=(max-min)/2, ống B = s+4,3; A = B+1,6; C = B+0,9   (A3-431: s=10,3 → 16,2/14,6/15,5)
+//  2 ống: s=max-min, ống C = s+5,27; A = C+0,66               (A2-383: s=13 → 18,93/18,27)
+const H0=6.75,RR=1.3,SS=RMIN&&RMAX>RMIN?(RMAX-RMIN)/(NT-1):(NT===3?10.3:13);
+const LB=+(SS+4.3).toFixed(2),LC=+(NT===3?LB+.9:SS+5.27).toFixed(2),LA=+(NT===3?LB+1.6:LC+.66).toFixed(2),L=LC;
+const fmt=v=>String(+(+v).toFixed(2)).replace('.',',');
+const IFC_TYPE=/A3-431/i.test(Q.get('model')||'')||(!Q.get('model')&&NT===3)?'A3-431':/A2-383/i.test(Q.get('model')||'')||(!Q.get('model')&&NT===2)?'A2-383':'';
 const STK=RMIN&&RMAX>RMIN?(RMAX-RMIN)/(NT-1):0;
 if(Q.get('embed')){$('back').remove();document.querySelector('header').style.display='none'}
 {const hb=$('bHud'),hud=$('hud'),setH=o=>{hud.classList.toggle('min',!o);hb.setAttribute('aria-expanded',o);hb.textContent=o?'▾ Thu gọn':'▸ Thanh trượt'};
@@ -720,7 +724,18 @@ function navHTML(){let h='',s0=0;h+=`<button type="button" data-f="*" aria-press
 function infoHTML(){
  if(state.sel==='*'){$('info').innerHTML=`<h2>Toàn bộ cầu dẫn</h2><p class="en">Passenger boarding bridge, ${NT}-section telescoping type</p>
  <p>Chọn một Fig ở cột trái hoặc bấm vào chi tiết trên mô hình để xem riêng thành phần đó, bản vẽ gốc và danh mục linh kiện.</p>
- <p class="note">Kích thước chính lấy theo mô hình chuẩn ${NT===3?'A3-431':'A2-383'} (file IFC của nhà sản xuất): ${NT===3?'ống A/B/C rộng 1,75/2,13/2,52 m, cao 2,35/2,65/2,95 m':'ống A/C rộng 1,75/2,13 m, cao 2,35/2,65 m'}, rotunda Ø${(RR*2).toFixed(1)} m, sàn rotunda cao ${H0} m. ${RMIN?`Độ vươn lấy theo thông số cầu (${RMIN}–${RMAX} m). `:''}Chiều dài ống ${NT===3?`A/B/C = ${LA}/${LB}/${LC}`:`A/C = ${LA}/${LC}`} m${/A3-431|A2-383/i.test(Q.get('model')||'')||!RMIN?' (đúng theo IFC)':', co giãn theo độ vươn của cầu này từ chiều dài ống '+(NT===3?'A3-431':'A2-383')}${NT===2?'; cầu 2 ống dùng ống A (trong) và ống C (ngoài, mang cabin)':''}. Chi tiết nhỏ vẽ theo các Fig trong Section 05. Khối xám nhạt (cột, hành lang nhà ga) chỉ để tham khảo.</p>
+ <table class="spec"><tr><th>Thông số kích thước</th><th>${IFC_TYPE?'Chuẩn IFC '+IFC_TYPE:'Suy từ IFC A3-431'}</th></tr>
+ ${RMIN?`<tr><td>Độ vươn (thu ngắn – vươn hết)</td><td>${fmt(RMIN)} – ${fmt(RMAX)} m</td></tr>`:''}
+ <tr><td>Số đoạn ống</td><td>${NT}${NT===2?' (A trong, C ngoài mang cabin)':' (A, B, C)'}</td></tr>
+ <tr><td>Hành trình mỗi đoạn ống</td><td>${fmt(SS)} m</td></tr>
+ <tr><td>Ống A (rộng × cao × dài)</td><td>1,75 × 2,35 × ${fmt(LA)} m</td></tr>
+ ${NT===3?`<tr><td>Ống B</td><td>2,13 × 2,65 × ${fmt(LB)} m</td></tr><tr><td>Ống C</td><td>2,52 × 2,95 × ${fmt(LC)} m</td></tr>`:`<tr><td>Ống C</td><td>2,13 × 2,65 × ${fmt(LC)} m</td></tr>`}
+ <tr><td>Đoạn chồng giữa 2 ống khi vươn hết</td><td>≈ 4,1 m</td></tr>
+ <tr><td>Rotunda</td><td>Ø ${fmt(RR*2)} m, sàn cao ${fmt(H0)} m</td></tr>
+ <tr><td>Cabin rộng</td><td>3,8 m</td></tr>
+ <tr><td>Cao độ sàn cabin</td><td>1,8 – 5,5 m</td></tr>
+ <tr><td>Quay rotunda / xoay cabin</td><td>±87,5° / trái 90°, phải 30°</td></tr></table>
+ <p class="note">${IFC_TYPE?`Kích thước lấy từ file IFC (Tekla) của nhà sản xuất cho loại ${IFC_TYPE}.`:`Loại này chưa có file IFC: tiết diện ống, rotunda, cabin lấy theo A3-431; chiều dài ống suy từ độ vươn theo quy luật của A3-431 (ống B = hành trình + 4,3 m).`} Chi tiết nhỏ vẽ theo các Fig trong Section 05. Khối xám nhạt (cột, hành lang nhà ga) chỉ để tham khảo.</p>
  <p class="note">Màu cam đánh dấu chi tiết đang chọn trong bảng. Số chỉ mục màu cam trong bảng là chi tiết có trên mô hình.</p>`;return}
  const f=FIG[state.sel],rows=PARTS[f.id]||[],key=figKey(f.id),have=new Set((reg[key]||[]).map(m=>m.userData.i));
  $('info').innerHTML=`<h2>Fig. ${esc(f.id)} · ${esc(f.vi)}</h2><p class="en">${esc(f.en)} · mục ${f.s}. ${esc(SECT[f.s-1])}</p>
@@ -732,7 +747,7 @@ function infoHTML(){
  </tbody></table>`;
  if($('bDoor'))$('bDoor').onclick=toggleDoor;
  $('fig').onclick=()=>{$('dlgImg').src=`img/fig-${f.id}.jpg`;$('dlg').showModal()}}
-function select(id,keepCam){if(ifcOn)ifcShow(false);state.sel=id;hoverIdx=null;navHTML();infoHTML();update();paint();if(!keepCam)fit();snap();
+function select(id,keepCam){state.sel=id;hoverIdx=null;navHTML();infoHTML();update();paint();if(!keepCam)fit();snap();
  const b=document.querySelector(`nav [data-f="${CSS.escape(id)}"]`);b?.scrollIntoView({block:'nearest'});
  try{history.replaceState(null,'',id==='*'?location.pathname+location.search:'#fig-'+id)}catch{}}
 $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(b.dataset.f)});
@@ -763,33 +778,6 @@ function startWalk(){if(walk!==null){stopWalk();return}
 $('bWalk').onclick=startWalk;
 $('bCab').onclick=()=>{state.iso=true;$('bIso').setAttribute('aria-pressed','true');select('8-1');if(!doorTo)toggleDoor();if($('hud').classList.contains('min')===false&&$('view').clientHeight<620)$('bHud').click()};
 
-// ---------- mô hình chuẩn A3-431 từ file IFC (Tekla), rút gọn còn ~460 nghìn tam giác ----------
-const IFC_OK=!Q.get('model')||/A3-431|A2-383/i.test(Q.get('model'));
-const IFCT=NT===2?'a2383':'a3431',IFC_BLOB={a3431:'c205534b690b71a6ddd4fa1e28b0d883',a2383:'48ee0898bed0060bb471ea913a686e19'};
-var ifcG=null,ifcOn=false,ifcInfo=null;
-if(IFC_OK)$('bIfc').hidden=false;
-const ifcNote=IFCT==='a2383'?`<h2>Mô hình chuẩn A2-383 (IFC)</h2><p class="en">Kết cấu thép từ file IFC của nhà sản xuất (Tekla Structures), rút gọn để xem trên web</p>
-<p>Cầu 2 ống, mô hình ở trạng thái ống vươn hết (tâm rotunda đến mũi cabin ≈ 38,6 m). File gốc không có cột dẫn động (bánh xe) nên phần này không hiển thị. Màu đã tô lại theo màu cầu, không phải màu phân loại của Tekla.</p>
-<table><tr><th>Hạng mục</th><th>Kích thước đo từ IFC</th></tr>
-<tr><td>Ống A (rộng × dài)</td><td>1,75 × 18,9 m</td></tr><tr><td>Ống C (ngoài, mang cabin)</td><td>2,13 × 18,3 m</td></tr>
-<tr><td>Sàn đến mái A / C</td><td>2,3 / 2,6 m</td></tr><tr><td>Đoạn chồng giữa 2 ống</td><td>≈ 4,1 m</td></tr><tr><td>Rotunda</td><td>Ø ≈ 2,6 m</td></tr><tr><td>Cabin rộng</td><td>3,8 m</td></tr></table>
-<p class="note">Bấm lại nút “Mô hình chuẩn (IFC)” để trở về mô hình tham số có danh mục linh kiện và thanh trượt chuyển động.</p>`:`<h2>Mô hình chuẩn A3-431 (IFC)</h2><p class="en">Kết cấu thép từ file IFC của nhà sản xuất (Tekla Structures), rút gọn để xem trên web</p>
-<p>Mô hình ở trạng thái ống vươn hết (tâm rotunda đến mũi cabin ≈ 43,5 m). File gốc không có cột dẫn động (bánh xe) nên phần này không hiển thị. Màu đã tô lại theo màu cầu, không phải màu phân loại của Tekla.</p>
-<table><tr><th>Hạng mục</th><th>Kích thước đo từ IFC</th></tr>
-<tr><td>Ống A (rộng × dài)</td><td>1,75 × 16,2 m</td></tr><tr><td>Ống B</td><td>2,13 × 14,6 m</td></tr><tr><td>Ống C</td><td>2,52 × 15,5 m</td></tr>
-<tr><td>Sàn đến mái A / B / C</td><td>2,3 / 2,6 / 2,9 m</td></tr><tr><td>Đoạn chồng giữa 2 ống</td><td>≈ 4,1 m</td></tr><tr><td>Rotunda</td><td>Ø ≈ 2,6 m</td></tr><tr><td>Cabin rộng</td><td>3,8 m</td></tr></table>
-<p class="note">Bấm lại nút “Mô hình chuẩn (IFC)” để trở về mô hình tham số có danh mục linh kiện và thanh trượt chuyển động.</p>`;
-function ifcFit(){const b=new THREE.Box3().setFromObject(ifcG),c=b.getCenter(new THREE.Vector3()),r=b.getSize(new THREE.Vector3()).length()/2;
- const dir=new THREE.Vector3(-.55,.42,.72).normalize(),d=r/Math.sin(camera.fov*Math.PI/360)*1.02;controls.target.copy(c);camera.position.copy(c).add(dir.multiplyScalar(d));controls.update();render()}
-function ifcShow(on){ifcOn=on;root.visible=!on;if(ifcG)ifcG.visible=on;$('bIfc').setAttribute('aria-pressed',on);
- document.querySelectorAll('#hud label').forEach(l=>l.style.display=on?'none':'');['bAll','bIso','bFit','bWalk','bCab'].forEach(i=>$(i).disabled=on);
- if(on){ifcInfo=$('info').innerHTML;$('info').innerHTML=ifcNote;ifcFit()}else{if(ifcInfo!==null)$('info').innerHTML=ifcInfo;fit()}}
-$('bIfc').onclick=async()=>{if(walk!==null)stopWalk();if(ifcG){ifcShow(!ifcOn);return}
- const b=$('bIfc'),t=b.textContent;b.disabled=true;
- try{const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
-  const g=await new GLTFLoader().loadAsync(/claudeusercontent\.com$/.test(location.hostname)?'/_blob/'+IFC_BLOB[IFCT]:'ifc/'+IFCT+'.glb',e=>{if(e.total)b.textContent='Đang tải '+Math.round(e.loaded/e.total*100)+'%'});
-  ifcG=g.scene;ifcG.traverse(o=>{if(o.isMesh){o.material.side=THREE.DoubleSide;o.raycast=()=>{}}});scene.add(ifcG);b.textContent=t;b.disabled=false;ifcShow(true)}
- catch(e){b.textContent='Không tải được mô hình IFC';b.disabled=false;setTimeout(()=>b.textContent=t,4000)}};
 renderer.domElement.addEventListener('pointerdown',()=>{if(walk!==null)stopWalk()});
 for(const[id,k]of[['ext','ext'],['hc','h'],['sl','sl'],['cr','cr'],['ex','ex']])$(id).addEventListener('input',e=>{state[k]=+e.target.value;update();paint();snap()});
 
