@@ -753,7 +753,7 @@ function aseViewOld(){
 
 const ICS={
 bhs:'<rect x="9" y="8" width="14" height="13" rx="2"/><path d="M13 8V5.5h6V8M14 12v5M18 12v5"/><path d="M3 25h26"/><circle cx="7" cy="27.5" r="1.5"/><circle cx="16" cy="27.5" r="1.5"/><circle cx="25" cy="27.5" r="1.5"/>',
-thang:'<path d="M4 26h6l12-14h6"/><path d="M4 21h4l12-14h8"/><path d="M10 26l2-5M15 20l2-5M20 14l2-5"/>',
+thang:'<rect x="5" y="3" width="22" height="26" rx="2"/><rect x="9" y="11" width="14" height="18"/><path d="M16 11v18"/><path d="M10.5 8l2.5-3.2 2.5 3.2zM16.5 4.8l2.5 3.2 2.5-3.2z" fill="currentColor" stroke-width="1"/>',
 ase:'<path d="M16 3c1.2 0 2 1 2 2.6V12l10 6v3l-10-3v6l3 2.2V28l-5-1.4-5 1.4v-1.8l3-2.2v-6L4 21v-3l10-6V5.6C14 4 14.8 3 16 3z"/>',
 hvac:'<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="2"/><path d="M16 14c-1-4 0-8 3-8s2 5-1 8M18 16c4-1 8 0 8 3s-5 2-8-1M16 18c1 4 0 8-3 8s-2-5 1-8M14 16c-4 1-8 0-8-3s5-2 8 1"/>',
 mahieu:'<path d="M16 3v26M10 29h12"/><path d="M6 7h16l4 3-4 3H6zM26 15H10l-4 3 4 3h16z"/>',
@@ -770,11 +770,11 @@ const ico=(k,c)=>`<svg class="${c||'ic'}" viewBox="0 0 32 32" aria-hidden="true"
 const kp=f=>{let a=[];try{a=f()}catch(e){return ''}return `<div class="kp">${a.filter(x=>x&&x[0]!==0&&x[0]!=='0').map(([n,l,w,ic,t])=>`<span class="${w?'w':''}" title="${t||l}">${ico(ic||(w?'warn':'doc'),'ki')}<b>${n}</b> ${l}</span>`).join('')}</div>`};
 function home(){
   const T=(h,k,ti,sub,n,u,chips)=>`<a class="tile tic" href="#${h}"><div class="th">${ico(k,'tico')}<div><h3>${ti}</h3><p class="ts">${sub}</p></div></div><div class="n">${n} <small>${u}</small></div>${kp(chips)}</a>`;
-  return `<h2>Chọn hệ thống</h2><p class="lead">${D.length.toLocaleString('vi')} thiết bị BHS, ${EL.length} thiết bị điện, ${TH.length} thang, ${VD.length} vị trí VDGS, ${MAPS.length} bản vẽ.</p>
+  return `<h2>Chọn hệ thống</h2><p class="lead">${TH.length} thang, ${VD.length} vị trí VDGS, ${MAPS.length} bản vẽ.</p>
   <div class="tiles">
-  ${T('bhs','bhs','BHS','Xử lý hành lý',D.length.toLocaleString('vi'),'thiết bị',()=>[[EL.length,'tủ điện',0,'el'],[MAPS.length,'bản vẽ',0,'map'],[OM&&OM.docs?(Array.isArray(OM.docs)?OM.docs.length:Object.keys(OM.docs).length):0,'O&amp;M',0,'doc','tài liệu O&amp;M']])}
+  ${T('bhs','bhs','BHS','Xử lý hành lý',MAPS.length,'bản vẽ',()=>[[OM&&OM.docs?(Array.isArray(OM.docs)?OM.docs.length:Object.keys(OM.docs).length):0,'O&amp;M',0,'doc','tài liệu O&amp;M']])}
   ${T('thang','thang','Thang','Máy · Cuốn · Bộ hành',TH.length,'thiết bị',()=>[[TH.filter(kdState).length,'kiểm định',1,'warn','cần chú ý kiểm định'],[TH.filter(t=>KD[t.k]&&KD[t.k].img).length,'GCN',0,'cert','có giấy chứng nhận kiểm định']])}
-  ${T('ase','ase','ASE','Phục vụ tàu bay',PBST().length,'vị trí đỗ',()=>[[PB.length,'PBB',0,'pbb','cầu dẫn hành khách PBB'],[VD.length,'VDGS',0,'vd','đầu dẫn đỗ VDGS'],[PB.filter(b=>b.x2&&b.x2.doi).length,'đổi BOQ',1,'warn','cầu thay đổi so với BOQ']])}
+  ${T('ase','ase','ASE','Phục vụ tàu bay',PBST().length,'vị trí đỗ',()=>[[PB.length,'PBB',0,'pbb','cầu dẫn hành khách PBB'],[VD.length,'VDGS PTB',0,'vd','đầu dẫn đỗ VDGS tại nhà ga (PTB)'],[88,'VDGS Remote stands',0,'vd','đầu dẫn đỗ VDGS tại bãi đỗ xa (Remote stands)']])}
   ${T('hvac','hvac','HVAC','AHU · FCU · Quạt',HV.length.toLocaleString('vi'),'thiết bị',()=>[[HV.filter(r=>r.p&&r.p.length).length.toLocaleString('vi'),'vị trí',0,'pin','có vị trí trên bản vẽ'],[Object.keys(HVP).length,'bản vẽ',0,'map','trang bản vẽ cơ khí']])}
   ${T('mahieu','mahieu','Mã hiệu','Gate trong nhà ga',GT.length,'gate',()=>[[3,'tầng',0,'fl'],[PBST().length,'FLB',0,'pbb','cầu ống lồng FLB']])}
   </div>`}
