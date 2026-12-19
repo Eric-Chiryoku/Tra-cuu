@@ -102,7 +102,7 @@ iframe{border:0;width:100%;height:100%;display:block}
 <header>
 <div>
 <h1>Danh sách cầu dẫn hành khách theo vị trí đỗ</h1>
-<p>64 cầu ShinMaywa trên 32 vị trí đỗ, mỗi vị trí 2 cầu (L1, L2). Bấm vào vị trí trên bản vẽ hoặc dòng trong bảng để xem thông số và mô hình 3D. <a href="model.html">Mô hình mẫu và danh mục linh kiện</a></p>
+<p>64 cầu ShinMaywa trên 32 vị trí đỗ, mỗi vị trí 2 cầu (L1, L2). Bấm vào vị trí trên bản vẽ hoặc dòng trong bảng để xem thông số và mô hình 3D. <a href="model.html?v=20261219b">Mô hình mẫu và danh mục linh kiện</a></p>
 </div>
 <div class="kpi" id="kpi"></div>
 </header>
@@ -154,7 +154,7 @@ function chk(p){const m=p.model.match(/^A(\d)/);return m&&+m[1]!==p.n?`Mã hiệ
 function open(id,push=true){const p=D.pbb.find(x=>x.id===id);if(!p)return;cur=id;
  $('dT').textContent=p.id;
  $('dS').innerHTML=[['Vị trí',`Stand ${p.st} · ${p.code}`],['Loại cổng',p.gate],['Loại',`${p.n} đoạn ống`],['Mã hiệu',p.model],['Kéo dài tối đa',p.max+' m'],['Thu ngắn tối đa',p.min+' m'],['Hành trình',(p.max-p.min).toFixed(1)+' m'],['Quay quanh rotunda','trái 87.5° / phải 87.5°'],['Cao độ sàn cabin','1.8 – 5.5 m'],['Xoay cabin','trái 90° / phải 30° (khoảng)'],['Động cơ',p.power],['Tiêu chuẩn',p.std],['Ống lồng',p.tube],['Nhãn hiệu',p.brand]].map(([t,d])=>`<div><dt>${t}</dt><dd>${esc(d)}</dd></div>`).join('');
- const u=new URLSearchParams({embed:1,n:p.n,min:p.min,max:p.max,id:p.id,model:p.model});$('fr').src='model.html?'+u;
+ const u=new URLSearchParams({embed:1,n:p.n,min:p.min,max:p.max,id:p.id,model:p.model});$('fr').src='model.html?v=20261219b&'+u;
  if(!$('dlg').open)$('dlg').showModal();
  document.querySelectorAll('.pin button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
  document.querySelectorAll('#tbl tr[data-id]').forEach(r=>r.classList.toggle('on',r.dataset.id===id));
