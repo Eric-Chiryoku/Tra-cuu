@@ -214,15 +214,16 @@ const Q=new URLSearchParams(location.search),NT=Q.get('n')==='2'?2:3,RMIN=+Q.get
 // kích thước theo mô hình chuẩn A3-431 (file IFC Tekla của nhà sản xuất): ống A/B/C dài 16,2/14,6/15,5 m,
 // rộng 1,75/2,13/2,52 m, sàn đến mái 2,3/2,6/2,9 m, rotunda Ø≈2,6 m, sàn rotunda cao ≈6,75 m.
 // Cầu loại khác: chiều dài ống co giãn theo độ vươn thu ngắn nhất (A3-431 thu ngắn 22,5 m).
-const H0=6.75,RR=1.3,K=RMIN?(RMIN-(NT===3?6.16:4.46))/16.34:1;
-const LA=+(16.2*K).toFixed(2),LB=+(14.6*K).toFixed(2),LC=+(15.5*K).toFixed(2),L=LC;
+// cầu 2 ống theo mô hình chuẩn A2-383: ống A 1,75 × 18,93 m, ống C (ngoài) 2,13 × 18,27 m, vươn 25,3–38,6 m.
+const H0=6.75,RR=1.3,K=RMIN?(RMIN-(NT===3?6.16:4.46))/(NT===3?16.34:20.84):1;
+const LA=+((NT===3?16.2:18.93)*K).toFixed(2),LB=+(14.6*K).toFixed(2),LC=+((NT===3?15.5:18.27)*K).toFixed(2),L=LC;
 const STK=RMIN&&RMAX>RMIN?(RMAX-RMIN)/(NT-1):0;
 if(Q.get('embed')){$('back').remove();document.querySelector('header').style.display='none'}
 {const hb=$('bHud'),hud=$('hud'),setH=o=>{hud.classList.toggle('min',!o);hb.setAttribute('aria-expanded',o);hb.textContent=o?'▾ Thu gọn':'▸ Thanh trượt'};
  hb.onclick=()=>setH(hud.classList.contains('min'));if($('view').clientHeight<560)setH(false)}
 if(Q.get('id')){$('ttl').textContent=`${Q.get('id')} · ${NT} đoạn ống`;
  document.querySelector('header p').textContent=`${Q.get('model')||''} · vươn ${RMIN}–${RMAX} m · ${NT===3?'ống A/B/C dài ≈ '+LA+'/'+LB+'/'+LC:'ống A/C dài ≈ '+LA+'/'+LC} m · bấm vào chi tiết để xem danh mục linh kiện`}
-const T={A:{w:1.75,h:2.35,y:0,L:LA},B:{w:2.13,h:2.65,y:-.15,L:LB},C:{w:2.52,h:2.95,y:-.3,L:LC}};
+const T={A:{w:1.75,h:2.35,y:0,L:LA},B:{w:2.13,h:2.65,y:-.15,L:LB},C:NT===3?{w:2.52,h:2.95,y:-.3,L:LC}:{w:2.13,h:2.65,y:-.15,L:LC}};
 const LIGHT='10-1';
 
 const root=new THREE.Group();scene.add(root);
@@ -719,7 +720,7 @@ function navHTML(){let h='',s0=0;h+=`<button type="button" data-f="*" aria-press
 function infoHTML(){
  if(state.sel==='*'){$('info').innerHTML=`<h2>Toàn bộ cầu dẫn</h2><p class="en">Passenger boarding bridge, ${NT}-section telescoping type</p>
  <p>Chọn một Fig ở cột trái hoặc bấm vào chi tiết trên mô hình để xem riêng thành phần đó, bản vẽ gốc và danh mục linh kiện.</p>
- <p class="note">Kích thước chính lấy theo mô hình chuẩn A3-431 (file IFC của nhà sản xuất): ống A/B/C rộng 1,75/2,13/2,52 m, cao 2,35/2,65/2,95 m, rotunda Ø${(RR*2).toFixed(1)} m, sàn rotunda cao ${H0} m. ${RMIN?`Độ vươn lấy theo thông số cầu (${RMIN}–${RMAX} m). `:''}Chiều dài ống ${NT===3?`A/B/C = ${LA}/${LB}/${LC}`:`A/C = ${LA}/${LC}`} m${/A3-431/i.test(Q.get('model')||'')||!RMIN?' (đúng theo IFC)':', co giãn theo độ vươn của cầu này từ chiều dài ống A3-431'}${NT===2?'; cầu 2 ống dùng ống A (trong) và ống C (ngoài, mang cabin)':''}. Chi tiết nhỏ vẽ theo các Fig trong Section 05. Khối xám nhạt (cột, hành lang nhà ga) chỉ để tham khảo.</p>
+ <p class="note">Kích thước chính lấy theo mô hình chuẩn ${NT===3?'A3-431':'A2-383'} (file IFC của nhà sản xuất): ${NT===3?'ống A/B/C rộng 1,75/2,13/2,52 m, cao 2,35/2,65/2,95 m':'ống A/C rộng 1,75/2,13 m, cao 2,35/2,65 m'}, rotunda Ø${(RR*2).toFixed(1)} m, sàn rotunda cao ${H0} m. ${RMIN?`Độ vươn lấy theo thông số cầu (${RMIN}–${RMAX} m). `:''}Chiều dài ống ${NT===3?`A/B/C = ${LA}/${LB}/${LC}`:`A/C = ${LA}/${LC}`} m${/A3-431|A2-383/i.test(Q.get('model')||'')||!RMIN?' (đúng theo IFC)':', co giãn theo độ vươn của cầu này từ chiều dài ống '+(NT===3?'A3-431':'A2-383')}${NT===2?'; cầu 2 ống dùng ống A (trong) và ống C (ngoài, mang cabin)':''}. Chi tiết nhỏ vẽ theo các Fig trong Section 05. Khối xám nhạt (cột, hành lang nhà ga) chỉ để tham khảo.</p>
  <p class="note">Màu cam đánh dấu chi tiết đang chọn trong bảng. Số chỉ mục màu cam trong bảng là chi tiết có trên mô hình.</p>`;return}
  const f=FIG[state.sel],rows=PARTS[f.id]||[],key=figKey(f.id),have=new Set((reg[key]||[]).map(m=>m.userData.i));
  $('info').innerHTML=`<h2>Fig. ${esc(f.id)} · ${esc(f.vi)}</h2><p class="en">${esc(f.en)} · mục ${f.s}. ${esc(SECT[f.s-1])}</p>
@@ -763,10 +764,16 @@ $('bWalk').onclick=startWalk;
 $('bCab').onclick=()=>{state.iso=true;$('bIso').setAttribute('aria-pressed','true');select('8-1');if(!doorTo)toggleDoor();if($('hud').classList.contains('min')===false&&$('view').clientHeight<620)$('bHud').click()};
 
 // ---------- mô hình chuẩn A3-431 từ file IFC (Tekla), rút gọn còn ~460 nghìn tam giác ----------
-const IFC_OK=!Q.get('model')||/A3-431/i.test(Q.get('model'));
+const IFC_OK=!Q.get('model')||/A3-431|A2-383/i.test(Q.get('model'));
+const IFCT=NT===2?'a2383':'a3431',IFC_BLOB={a3431:'c205534b690b71a6ddd4fa1e28b0d883',a2383:'48ee0898bed0060bb471ea913a686e19'};
 var ifcG=null,ifcOn=false,ifcInfo=null;
 if(IFC_OK)$('bIfc').hidden=false;
-const ifcNote=`<h2>Mô hình chuẩn A3-431 (IFC)</h2><p class="en">Kết cấu thép từ file IFC của nhà sản xuất (Tekla Structures), rút gọn để xem trên web</p>
+const ifcNote=IFCT==='a2383'?`<h2>Mô hình chuẩn A2-383 (IFC)</h2><p class="en">Kết cấu thép từ file IFC của nhà sản xuất (Tekla Structures), rút gọn để xem trên web</p>
+<p>Cầu 2 ống, mô hình ở trạng thái ống vươn hết (tâm rotunda đến mũi cabin ≈ 38,6 m). File gốc không có cột dẫn động (bánh xe) nên phần này không hiển thị. Màu đã tô lại theo màu cầu, không phải màu phân loại của Tekla.</p>
+<table><tr><th>Hạng mục</th><th>Kích thước đo từ IFC</th></tr>
+<tr><td>Ống A (rộng × dài)</td><td>1,75 × 18,9 m</td></tr><tr><td>Ống C (ngoài, mang cabin)</td><td>2,13 × 18,3 m</td></tr>
+<tr><td>Sàn đến mái A / C</td><td>2,3 / 2,6 m</td></tr><tr><td>Đoạn chồng giữa 2 ống</td><td>≈ 4,1 m</td></tr><tr><td>Rotunda</td><td>Ø ≈ 2,6 m</td></tr><tr><td>Cabin rộng</td><td>3,8 m</td></tr></table>
+<p class="note">Bấm lại nút “Mô hình chuẩn (IFC)” để trở về mô hình tham số có danh mục linh kiện và thanh trượt chuyển động.</p>`:`<h2>Mô hình chuẩn A3-431 (IFC)</h2><p class="en">Kết cấu thép từ file IFC của nhà sản xuất (Tekla Structures), rút gọn để xem trên web</p>
 <p>Mô hình ở trạng thái ống vươn hết (tâm rotunda đến mũi cabin ≈ 43,5 m). File gốc không có cột dẫn động (bánh xe) nên phần này không hiển thị. Màu đã tô lại theo màu cầu, không phải màu phân loại của Tekla.</p>
 <table><tr><th>Hạng mục</th><th>Kích thước đo từ IFC</th></tr>
 <tr><td>Ống A (rộng × dài)</td><td>1,75 × 16,2 m</td></tr><tr><td>Ống B</td><td>2,13 × 14,6 m</td></tr><tr><td>Ống C</td><td>2,52 × 15,5 m</td></tr>
@@ -780,7 +787,7 @@ function ifcShow(on){ifcOn=on;root.visible=!on;if(ifcG)ifcG.visible=on;$('bIfc')
 $('bIfc').onclick=async()=>{if(walk!==null)stopWalk();if(ifcG){ifcShow(!ifcOn);return}
  const b=$('bIfc'),t=b.textContent;b.disabled=true;
  try{const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
-  const g=await new GLTFLoader().loadAsync(/claudeusercontent\.com$/.test(location.hostname)?'/_blob/c205534b690b71a6ddd4fa1e28b0d883':'ifc/a3431.glb',e=>{if(e.total)b.textContent='Đang tải '+Math.round(e.loaded/e.total*100)+'%'});
+  const g=await new GLTFLoader().loadAsync(/claudeusercontent\.com$/.test(location.hostname)?'/_blob/'+IFC_BLOB[IFCT]:'ifc/'+IFCT+'.glb',e=>{if(e.total)b.textContent='Đang tải '+Math.round(e.loaded/e.total*100)+'%'});
   ifcG=g.scene;ifcG.traverse(o=>{if(o.isMesh){o.material.side=THREE.DoubleSide;o.raycast=()=>{}}});scene.add(ifcG);b.textContent=t;b.disabled=false;ifcShow(true)}
  catch(e){b.textContent='Không tải được mô hình IFC';b.disabled=false;setTimeout(()=>b.textContent=t,4000)}};
 renderer.domElement.addEventListener('pointerdown',()=>{if(walk!==null)stopWalk()});
