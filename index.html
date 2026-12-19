@@ -284,6 +284,24 @@ html.sp2ok #app .tile h3{color:#E5ECF8}html.sp2ok #app .tile p{color:#aeb9cf}htm
 .tile .kp b{color:#43C9E8;font-weight:700}
 .tile .kp span.w{background:rgba(244,198,106,.12);border-color:rgba(244,198,106,.5);color:#F4C66A}.tile .kp span.w b{color:#F4C66A}
 html.sp2ok #app:has(.tiles) h2::after,html.sp2ok #app .shead h2::after{background:linear-gradient(90deg,#43C9E8,#9275F5)!important}
+.plcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.plcc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;font:inherit;cursor:pointer;padding:12px 14px;border-radius:10px;background:#f4f8fd;border:1px solid #cfe0f3;color:inherit;transition:transform .15s,box-shadow .25s,border-color .25s}
+.plcc:hover,.plcc:focus-visible{transform:translateY(-2px);border-color:#2f80c8}
+.plcc .qpn{font-size:18px;font-weight:700}.plcc .qpk{font-size:13px;opacity:.8}.plcc .qpc{font-size:13px}.plcc .qpc b{font-size:16px}
+.plcc .qpt{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.plcc .qpt .qty{font-size:11.5px;padding:2px 7px;border-radius:999px;background:rgba(47,128,200,.12)}
+.plcc .qps{font-size:11.5px;opacity:.75;margin-top:2px}
+.plch{display:flex;gap:14px;align-items:center;margin:0 0 10px}
+tr.grp td{font-weight:700;font-size:13px;letter-spacing:.02em;padding-top:12px;background:rgba(47,128,200,.08)}
+html.sp2ok .plcc{background:rgba(23,38,77,.62);border-color:rgba(67,201,232,.22);color:#E5ECF8}
+html.sp2ok .plcc:hover,html.sp2ok .plcc:focus-visible{border-color:rgba(67,201,232,.65);box-shadow:0 0 18px rgba(67,201,232,.25),0 0 40px rgba(146,117,245,.2)}
+html.sp2ok .plcc .qpn{color:#E5ECF8}html.sp2ok .plcc .qpc b{color:#43C9E8}html.sp2ok .plcc .qpk,html.sp2ok .plcc .qps{color:#aeb9cf;opacity:1}
+html.sp2ok .plcc .qpt .qty{background:rgba(67,201,232,.12);color:#cfe8f3}
+html.sp2ok tr.grp td{background:rgba(67,201,232,.08);color:#43C9E8}
+.thzc{cursor:pointer}.thzc.on{border-color:#43C9E8!important;box-shadow:0 0 0 1px #43C9E8 inset}
+.plcc .qpt .qty{font:inherit;font-size:12px;cursor:pointer;border:1px solid transparent;color:inherit;padding:3px 8px;border-radius:999px;background:rgba(47,128,200,.12)}
+.plcc .qpt .qty.on,.plcc .qpt .qty:hover{border-color:#43C9E8}
+.plcc .qw{color:#b54708;opacity:1}html.sp2ok .plcc .qw{color:#F4C66A}
+tr.grz td{font-size:15px;padding-top:16px}html.sp2ok tr.grz td{background:rgba(146,117,245,.14);color:#E5ECF8}
 @supports (-webkit-touch-callout:none){#app:has(.tiles) h2,html.sp2ok #app .shead h2{background:none!important;filter:none!important;color:#eaf0ff!important;-webkit-text-fill-color:#eaf0ff;text-shadow:0 0 18px rgba(130,160,255,.55)}}
 </style>
 <script>
@@ -582,11 +600,21 @@ function hvList(){
   const f=S.f,rows=HV.filter(r=>(!f.t||r.t===f.t)&&(!f.fl||r.fl===f.fl)&&(!f.loc||(f.loc==='y')===(r.p.length>0)));
   const opt=(k,l,vals,nm)=>{const c={};HV.forEach(r=>{c[r[k]]=(c[r[k]]||0)+1});return `<select data-f="${k}" aria-label="${l}"><option value="">${l}: tất cả</option>${vals.filter(v=>c[v]).map(v=>`<option value="${esc(v)}" ${f[k]===v?'selected':''}>${esc(nm?nm[v]||v:v)} · ${c[v]}</option>`).join('')}</select>`};
   const nloc=HV.filter(r=>r.p.length).length;
+  const HTO=['AHU','FCU','Quạt'];
+  const fls=[...HFL,...[...new Set(HV.map(r=>r.fl))].filter(x=>!HFL.includes(x))];
+  const zc=`<div class="plcg thzg">${fls.map(z=>{const a=HV.filter(r=>r.fl===z);if(!a.length)return '';const n=a.filter(r=>r.p.length).length;
+    return `<div class="plcc thzc${f.fl===z?' on':''}" role="button" tabindex="0" data-hvz="${esc(z)}" data-hvt=""><span class="qpn">${esc(HFN[z]||z)}</span><span class="qpc"><b>${a.length}</b> thiết bị</span><span class="qpt">${HTO.map(ty=>{const k=a.filter(r=>r.t===ty).length;return k?`<button type="button" class="qty${f.fl===z&&f.t===ty?' on':''}" data-hvz="${esc(z)}" data-hvt="${esc(ty)}">${esc(ty)} ${k}</button>`:''}).join('')}</span><span class="qps">📍 ${n}/${a.length} có vị trí trên bản vẽ</span></div>`}).join('')}</div>`;
+  const ordR=[...rows].sort((x,y)=>(fls.indexOf(x.fl)-fls.indexOf(y.fl))||(HTO.indexOf(x.t)-HTO.indexOf(y.t)));
+  const shown=ordR.slice(0,S.lim);
+  const rowH=r=>`<tr data-i="${r.i}" tabindex="0"><td><b>${esc(r.k)}</b></td><td>${esc(r.t)}</td><td>${esc(r.fl)}</td><td>${esc(r.kv??'')}</td><td>${esc(r.mo??'')}</td><td>${esc(r.q??'')}</td><td>${r.p.length?r.p.length+' bản vẽ':'<span style="color:var(--muted)">chưa thấy</span>'}</td></tr>`;
+  let body='',lz=null,lt=null;
+  shown.forEach(r=>{if(r.fl!==lz){lz=r.fl;lt=null;body+=`<tr class="grp grz"><td colspan="7">${esc(HFN[r.fl]||r.fl)} · ${rows.filter(x=>x.fl===r.fl).length} thiết bị</td></tr>`}if(r.t!==lt){lt=r.t;body+=`<tr class="grp"><td colspan="7">${esc(r.t)} · ${rows.filter(x=>x.fl===r.fl&&x.t===r.t).length}</td></tr>`}body+=rowH(r)});
   return `<div class="filters">${opt('t','Loại',['AHU','FCU','Quạt'])}${opt('fl','Tầng',HFL,HFN)}<select data-f="loc" aria-label="Vị trí"><option value="">Vị trí trên bản vẽ: tất cả</option><option value="y" ${f.loc==='y'?'selected':''}>Đã tìm thấy · ${nloc}</option><option value="n" ${f.loc==='n'?'selected':''}>Chưa tìm thấy · ${HV.length-nloc}</option></select></div>
-  <div class="panel"><p class="lead" style="margin:0 0 6px"><b style="color:var(--ink)">${rows.length.toLocaleString('vi')}</b> thiết bị phù hợp</p>
+  ${zc}<div class="panel"><p class="lead" style="margin:0 0 6px"><b style="color:var(--ink)">${rows.length.toLocaleString('vi')}</b> thiết bị phù hợp</p>
   <div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Loại</th><th>Tầng</th><th>Khu vực</th><th>Model duyệt</th><th>SL</th><th>Bản vẽ</th></tr></thead><tbody>
-  ${rows.slice(0,S.lim).map(r=>`<tr data-i="${r.i}" tabindex="0"><td><b>${esc(r.k)}</b></td><td>${esc(r.t)}</td><td>${esc(r.fl)}</td><td>${esc(r.kv??'')}</td><td>${esc(r.mo??'')}</td><td>${esc(r.q??'')}</td><td>${r.p.length?r.p.length+' bản vẽ':'<span style="color:var(--muted)">chưa thấy</span>'}</td></tr>`).join('')}</tbody></table></div>
+  ${body}</tbody></table></div>
   ${rows.length>S.lim?`<button class="btn" id="more" type="button" style="margin-top:10px">Xem thêm (còn ${(rows.length-S.lim).toLocaleString('vi')})</button>`:''}</div>`}
+if(!window.__hvzB){window.__hvzB=1;document.addEventListener('click',e=>{const b=e.target.closest('[data-hvz]');if(!b)return;e.preventDefault();e.stopPropagation();const z=b.dataset.hvz,t=b.dataset.hvt;if(S.f.fl===z&&(S.f.t||'')===t){S.f.fl='';S.f.t=''}else{S.f.fl=z;S.f.t=t}render()},true)}
 function hvDetail(r){
   const pl=r.p.length?`<div id="vw1"></div><p class="note">Vị trí nhãn thiết bị được làm sáng và nhấp nháy. Mặt bằng ống gió/ống nước xếp trước, sơ đồ nguyên lý xếp sau; dùng nút chuyển trang để xem các bản vẽ khác có thiết bị này.</p>`:`<p class="note">Chưa tìm thấy mã này trên bản vẽ cơ khí (MVAC Volume 01, 02). Mã trên bản vẽ có thể được ghi khác hoặc tách dòng.</p>`;
   return `<div class="dhead" id="det"><h3>${esc(r.k)}</h3><span class="st" style="background:#d6e6fb">${esc(r.t)} · Tầng ${esc(r.fl)}</span></div>
@@ -636,12 +664,19 @@ function bhsFind(){
   const f=S.f,keys=[['t','Loại'],['kh','Khu vực'],['p','PLC']];
   const rows=D.filter(d=>keys.every(([k])=>!f[k]||d[k]===f[k]));
   const opt=(k,l)=>{const c={};D.forEach(d=>{c[d[k]]=(c[d[k]]||0)+1});return `<select data-f="${k}" aria-label="${l}"><option value="">${l}: tất cả</option>${Object.keys(c).sort((a,b)=>a.localeCompare(b,'vi',{numeric:true})).map(v=>`<option value="${esc(v)}" ${f[k]===v?'selected':''}>${esc(k==='t'?(TN[v]||v)+' ('+v+')':v)} · ${c[v]}</option>`).join('')}</select>`};
-  const sc={};rows.forEach(d=>{sc[d.st]=(sc[d.st]||0)+1});
-  return `<div class="filters">${keys.map(([k,l])=>opt(k,l)).join('')}</div>
-  <div class="panel"><p class="lead" style="margin:0 0 6px"><b style="color:var(--ink)">${rows.length.toLocaleString('vi')}</b> thiết bị phù hợp</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Loại</th><th>Khu vực</th><th>PLC</th></tr></thead><tbody>
-  ${rows.slice(0,S.lim).map(d=>`<tr data-i="${d.i}" tabindex="0"><td><b>${esc(d.k)}</b></td><td>${esc(TN[d.t]||d.t)}</td><td>${esc(d.kh)}</td><td>${esc(d.p)}</td></tr>`).join('')}</tbody></table></div>
-  ${rows.length>S.lim?`<button class="btn" id="more" type="button" style="margin-top:10px">Xem thêm (còn ${(rows.length-S.lim).toLocaleString('vi')})</button>`:''}</div>`}
+  const cnt=(a,k)=>{const c={};a.forEach(d=>{const v=d[k]||'—';c[v]=(c[v]||0)+1});return Object.entries(c).sort((x,y)=>y[1]-x[1])};
+  const filt=`<div class="filters">${keys.map(([k,l])=>opt(k,l)).join('')}</div>`;
+  if(!f.p){
+    const G={};rows.forEach(d=>{(G[d.p]=G[d.p]||[]).push(d)});
+    const ps=Object.keys(G).sort((a,b)=>a.localeCompare(b,'vi',{numeric:true}));
+    return filt+`<div class="panel"><p class="lead" style="margin:0 0 10px"><b style="color:var(--ink)">${rows.length.toLocaleString('vi')}</b> thiết bị thuộc <b style="color:var(--ink)">${ps.length}</b> PLC. Chọn một PLC để xem danh sách thiết bị.</p>
+    <div class="plcg">${ps.map(p=>{const a=G[p],kh=cnt(a,'kh')[0][0],ty=cnt(a,'t').slice(0,3),st=cnt(a,'st')[0];
+      return `<button type="button" class="plcc" data-plc="${esc(p)}"><span class="qpn">PLC ${esc(p)}</span><span class="qpk">${esc(kh)}</span><span class="qpc"><b>${a.length}</b> thiết bị</span><span class="qpt">${ty.map(([t,n])=>`<span class="qty">${esc(t)} ${n}</span>`).join('')}</span>${st&&st[0]!=='—'?`<span class="qps">${esc(st[0])} · ${st[1]}</span>`:''}</button>`}).join('')}</div></div>`}
+  const bt=cnt(rows,'t');
+  return filt+`<div class="panel"><div class="plch"><button type="button" class="btn" data-plc="">← Tất cả PLC</button><div><h4 style="margin:0">PLC ${esc(f.p)}</h4><p class="lead" style="margin:2px 0 0">${esc(cnt(rows,'kh').map(x=>x[0]).join(', '))} · <b style="color:var(--ink)">${rows.length}</b> thiết bị</p></div></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Loại</th><th>Khu vực</th><th>Tình trạng</th></tr></thead><tbody>
+  ${bt.map(([t,n])=>`<tr class="grp"><td colspan="4">${esc(TN[t]||t)} (${esc(t)}) · ${n}</td></tr>`+rows.filter(d=>(d.t||'—')===t).map(d=>`<tr data-i="${d.i}" tabindex="0"><td><b>${esc(d.k)}</b></td><td>${esc(TN[d.t]||d.t)}</td><td>${esc(d.kh)}</td><td>${esc(d.st||'')}</td></tr>`).join('')).join('')}</tbody></table></div></div>`}
+if(!window.__plcB){window.__plcB=1;document.addEventListener('click',e=>{const b=e.target.closest('[data-plc]');if(!b)return;e.preventDefault();S.f.p=b.dataset.plc;S.lim=150;render();const a=document.querySelector('.filters');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})})}
 function bhsLib(){
   const gs=[];LIB.cats.forEach(c=>{if(S.lcat&&c.id!==S.lcat)return;c.groups.forEach(g=>gs.push([c,g]))});
   return `<div class="chips" style="margin-bottom:12px">${LIB.cats.map(c=>`<button type="button" class="chip ${S.lcat===c.id?'on':''}" data-cat="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div>
@@ -666,11 +701,19 @@ function thList(){
   const rows=TH.filter(t=>(!f.type||t.type===f.type)&&(!f.side||t.side===f.side)&&(!f.flx||(t.fl||[]).includes(f.flx))&&(!f.kd||(f.kd==='Cần chú ý'?!!kdState(t):f.kd==='Có giấy chứng nhận'?kdImgs(t.k).length>0:f.kd==='Đã xong'?t.insp==='Done':t.insp!=='Done')));
   const vals=k=>k==='kd'?['Cần chú ý','Có giấy chứng nhận','Đã xong','Chưa kiểm định']:k==='flx'?[...new Set(TH.flatMap(t=>t.fl||[]))]:[...new Set(TH.map(t=>t[k]))];
   const done=rows.filter(t=>t.insp==='Done').length;
+  const ZO=['Cánh Tây','Cánh Giữa','Trung Tâm','Cánh Đông'],TO=['Thang máy','Thang cuốn','Thang bộ hành'];
+  const zs=[...ZO,...[...new Set(TH.map(t=>t.side))].filter(z=>!ZO.includes(z))];
+  const base=TH.filter(t=>(!f.flx||(t.fl||[]).includes(f.flx)));
+  const zc=`<div class="plcg thzg">${zs.map(z=>{const a=base.filter(t=>t.side===z);if(!a.length)return '';const w=a.filter(t=>kdState(t)).length;
+    return `<div class="plcc thzc${f.side===z?' on':''}" role="button" tabindex="0" data-thz="${esc(z)}" data-tht=""><span class="qpn">${esc(z)}</span><span class="qpc"><b>${a.length}</b> thang</span><span class="qpt">${TO.map(ty=>{const n=a.filter(t=>t.type===ty).length;return n?`<button type="button" class="qty${f.side===z&&f.type===ty?' on':''}" data-thz="${esc(z)}" data-tht="${esc(ty)}">${esc(ty)} ${n}</button>`:''}).join('')}</span>${w?`<span class="qps qw">⚠ ${w} cần chú ý kiểm định</span>`:''}</div>`}).join('')}</div>`;
+  const rowH=t=>{const x=kdState(t);return `<tr data-i="${t.i}" tabindex="0"${x?` class="kdrow-${x.lv}"`:''}><td><b>${esc(t.k)}</b></td><td>${esc(t.type)}</td><td>${esc(t.side)} · ${esc(t.area)}</td><td>${t.done_steps}/${t.steps_n}</td><td>${t.insp==='Done'?'Đã xong':'Dự kiến '+esc(vdt(t.insp))}${x?` <span class="st kd-${x.lv}">${esc(x.sh)}</span>`:''}${kdImgs(t.k).length?` <button type="button" class="btn sm" data-gcn="${t.i}" title="Xem giấy chứng nhận kiểm định">Xem GCN</button>`:''}</td></tr>`};
+  const body=zs.map(z=>{const a=rows.filter(t=>t.side===z);if(!a.length)return '';return `<tr class="grp grz"><td colspan="5">${esc(z)} · ${a.length} thang</td></tr>`+[...TO,...[...new Set(a.map(t=>t.type))].filter(x=>!TO.includes(x))].map(ty=>{const b=a.filter(t=>t.type===ty);return b.length?`<tr class="grp"><td colspan="5">${esc(ty)} · ${b.length}</td></tr>`+b.map(rowH).join(''):''}).join('')}).join('');
   return `<div class="filters">${keys.map(([k,l])=>`<select data-f="${k}" aria-label="${l}"><option value="">${l}: tất cả</option>${vals(k).sort().map(v=>`<option value="${esc(v)}" ${f[k]===v?'selected':''}>${esc(k==='flx'?FLN[v]||v:v)}</option>`).join('')}</select>`).join('')}</div>
-  ${kdNotice(TH)}<div class="panel"><p class="lead" style="margin:0 0 10px"><b style="color:var(--ink)">${rows.length}</b> thang · ${done} đã kiểm định xong · ${rows.filter(t=>kdImgs(t.k).length).length} thang có giấy chứng nhận (bấm "Xem GCN")</p>
+  ${kdNotice(TH)}${zc}<div class="panel"><p class="lead" style="margin:0 0 10px"><b style="color:var(--ink)">${rows.length}</b> thang · ${done} đã kiểm định xong · ${rows.filter(t=>kdImgs(t.k).length).length} thang có giấy chứng nhận (bấm "Xem GCN")</p>
   <div class="scroll"><table class="stack"><thead><tr><th>Mã</th><th>Loại</th><th>Cánh · khu vực</th><th>Tiến độ</th><th>Kiểm định</th></tr></thead><tbody>
-  ${rows.map(t=>{const x=kdState(t);return `<tr data-i="${t.i}" tabindex="0"${x?` class="kdrow-${x.lv}"`:''}><td><b>${esc(t.k)}</b></td><td>${esc(t.type)}</td><td>${esc(t.side)} · ${esc(t.area)}</td><td>${t.done_steps}/${t.steps_n}</td><td>${t.insp==='Done'?'Đã xong':'Dự kiến '+esc(vdt(t.insp))}${x?` <span class="st kd-${x.lv}">${esc(x.sh)}</span>`:''}${kdImgs(t.k).length?` <button type="button" class="btn sm" data-gcn="${t.i}" title="Xem giấy chứng nhận kiểm định">Xem GCN</button>`:''}</td></tr>`}).join('')}</tbody></table></div></div>`}
+  ${body}</tbody></table></div></div>`}
 
+if(!window.__thzB){window.__thzB=1;document.addEventListener('click',e=>{const b=e.target.closest('[data-thz]');if(!b)return;e.preventDefault();e.stopPropagation();const z=b.dataset.thz,t=b.dataset.tht;if(S.f.side===z&&(S.f.type||'')===t){S.f.side='';S.f.type=''}else{S.f.side=z;S.f.type=t}render()},true);document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.thzc'))e.target.click()})}
 const GC={facade:'#bdd7ee',pole:'#ffeb9c',portal:'#f8cbad'};
 const GN={facade:'Gắn mặt nhà ga',pole:'Cột đứng',portal:'Cổng khung'};
 const PBST=()=>[...new Set(PB.map(b=>b.st))].map(n=>PB.find(b=>b.st===n));
