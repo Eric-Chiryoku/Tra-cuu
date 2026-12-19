@@ -348,11 +348,11 @@ const tA=tunnel('A','39','TUNNEL A ASS\'Y'),tB=tunnel('B','40','TUNNEL B ASS\'Y'
 // đầu loe C phía cabin
 ring(tC,'2-1-2','42',T.C.w+.12,T.C.h,T.C.y,LC+.15,.35,M.wall,'TUNNEL B2 & C2 ASS\'Y (khung đầu nối cabin)');
 B(tC,'2-1-2','42',.36,.12,T.C.w,M.floor,LC+.16,T.C.y-.06,0,'TUNNEL B2 & C2 ASS\'Y – sàn nối');
-// lan can an toàn trên mái C (hai bên + hai đầu)
+// lan can an toàn trên mái C (chỉ hai bên, không có thanh chắn hai đầu)
 {const y0=T.C.y+T.C.h+.12,zw=T.C.w/2-.05,f='2-1-2';
  for(const z of[-zw,zw]){for(let x=.3;x<LC;x+=1.15)B(tC,f,'43',.05,1.05,.05,M.rail,x,y0+.52,z,'SAFETY FENCE');
   B(tC,f,'43',LC-.4,.05,.05,M.rail,LC/2,y0+1.05,z,'SAFETY FENCE');B(tC,f,'43',LC-.4,.05,.05,M.rail,LC/2,y0+.55,z,'SAFETY FENCE');B(tC,f,'43',LC-.4,.12,.03,M.yellow,LC/2,y0+.06,z,'SAFETY FENCE – tấm chắn chân')}
- for(const x of[.3,LC-.3]){B(tC,f,'43',.05,.05,2*zw,M.rail,x,y0+1.05,0,'SAFETY FENCE');B(tC,f,'43',.05,.05,2*zw,M.rail,x,y0+.55,0,'SAFETY FENCE')}}
+}
 // ổ đỡ tại rotunda
 C(tA,'2-1-2','3',.32,.18,M.dark,.25,-.3,0,'y','BEARING #29412');
 C(tA,'2-1-2','1',.12,.14,M.dark,.25,T.A.h+.2,0,'y','BEARING UCF207');
